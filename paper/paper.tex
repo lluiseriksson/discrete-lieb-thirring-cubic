@@ -49,8 +49,8 @@
 
 \date{December 12, 2026\\[6pt]
 \small
-AIRR Working Paper \href{https://airr.science/papers/ARR-2026-CHEQPWD7ZF86W042/}{\texttt{ARR-2026-CHEQPWD7ZF86W042}} (v1) $\cdot$ Manuscript license: CC-BY-4.0\\
-Code \& Lean 4.36.0 repository (MIT, \texttt{v1.0.0}): \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}}}
+AIRR Working Paper \href{https://airr.science/papers/ARR-2026-7G9DXCRW499C6V77/}{\texttt{ARR-2026-7G9DXCRW499C6V77}} (v1) $\cdot$ Manuscript license: CC-BY-4.0\\
+Code \& Lean 4.36.0 repository (MIT, \texttt{v1.0.1}): \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}}}
 
 \begin{document}
 \maketitle
@@ -67,7 +67,7 @@ Second, we prove that for all $d \ge 1$ and $\gamma \ge 3$, $L_{\gamma,d}^{\math
 Third, at $\gamma=3$, we prove a universal band-edge dimensional transition at $d=4$: $P_d(2d)=4d(2d^2-9d+6)$ flips sign between $d=3$ and $d=4$, making $v_d > 4d$ algebraic for $d \in \{1,2,3\}$ while forcing $v_d < 4d$ strictly in-band for every $d \ge 4$; for $d=4$ we establish an exact simplex-series formula certifying $v_4 = 15.17459929\ldots < 16$ and $W_{3,4} = 0.00067299834\ldots > 11/16384$.
 Fourth, in $d=1$ we certify the exact single-site and unrestricted single-bound-state crossings $\gamma_{\mathrm{site}} = 2.6233718465\ldots$ and $\gamma_{\mathrm{one}} \in (2.82593292038749319, 2.82593292038749320)$ (via Legendre duality with discrete Gagliardo--Nirenberg), and prove in exact-$\Q$ that $L_{3/2,1}^{(1),\mathrm{disc}} > 1/4 = S_{\mathrm{site}}(3/2) > W_{3/2,1} > 3/16 = L_{3/2,1}^{\mathrm{cl}}$.
 Fifth, we unconditionally refute the discrete binary dichotomy $L_{\gamma,1}^{\mathrm{disc}} = \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ on $\Z$: a finite alternating potential $(a,b)=(10.837,2.498)$ beats $W_{\gamma,1}$ on all of $[2.62, 2.9281]$ by certified log-concavity, proving $L_{\gamma,1}^{\mathrm{disc}} > \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ on $[\gamma_{\mathrm{one}}, 2.9281]$.
-All algebraic cores are certified by an AST-pure zero-float verifier, analytic enclosures by 320-bit Arb arithmetic, and 11 theorems are formally proved in standalone pure-\texttt{Init} Lean~4.36.0 (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide}).
+All algebraic cores are certified by an AST-pure zero-float verifier, analytic enclosures by 320-bit Arb arithmetic, and 11 algebraic/arithmetic core theorems are formally proved in standalone pure-\texttt{Init} Lean~4.36.0 (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -190,7 +190,7 @@ Fix $\gamma = 3$, and set $P_d(x) := x^3 - 12x^2 + (24 + 6d)x - 24d$.
   \begin{equation}\label{eq:Pd-band-top}
     P_d(2d) = 4d(2d^2 - 9d + 6),
   \end{equation}
-  which equals $-4, -32, -36 < 0$ for $d = 1, 2, 3$ and is strictly positive for every $d \ge 4$ (with $P_4(8) = 32$). Furthermore, for every $d \ge 4$ and every $y \ge 0$, $P_d(2d + y) > 0$, so the quotient $M_{3,d}(v)/v^{3+d/2}$ is strictly decreasing on $[4d, \infty)$ and its global maximizer $v_d$ lies strictly inside the Brillouin band $(0, 4d)$.
+  which equals $-4, -32, -36 < 0$ for $d = 1, 2, 3$ and is strictly positive for every $d \ge 4$ (with $P_4(8) = 32$). Furthermore, for every $d \ge 4$ and every $y \ge 0$, $P_d(2d + y) > 0$, so the quotient $M_{3,d}(v)/v^{3+d/2}$ is strictly decreasing on $[4d, \infty)$ and every global maximizer $v_d$ lies strictly inside the Brillouin band $(0, 4d)$.
   \item \textup{(Exact algebraic constants for $d = 1, 2, 3$.)} For $d \in \{1, 2, 3\}$, $v_d = x_d + 2d > 4d$ is the unique global maximizer of $M_{3,d}(v)/v^{3+d/2}$ on $(0,\infty)$, where $x_d$ is the unique real root of $P_d(x) = 0$ in $(2d, \infty)$, and
   \begin{equation}\label{eq:W3-alg}
     L_{3,d}^{\mathrm{disc}} = W_{3,d} = \frac{x_d^3 + 6d x_d}{(x_d + 2d)^{3+d/2}} \qquad (d = 1, 2, 3).
@@ -330,7 +330,7 @@ Subtracting \eqref{eq:L-prime} from \eqref{eq:R-prime} and using the orthogonal 
 \]
 Since $R - L$ is continuous on $\R$ and piecewise $C^1$ with finitely many breakpoints $\mathcal{E}$, integrating from $m$ to $M$ yields \eqref{eq:cubic-rem}.
 
-For the equality characterization, note that $s \mapsto \Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2$ is nonnegative and continuous on each open connected component of $\R \setminus \mathcal{E}$, so its integral vanishes if and only if $(Z_s)_- P_s = 0$ and $(Z_s)_+ Q_s = 0$ for every $s \notin \mathcal{E}$ (and hence for every $s \in \R$ by right/left continuity of $Z_s$ and the indicator projections). If $[A, B] = 0$, simultaneous diagonalization shows directly that $R(s) = L(s)$ for all $s$. Moreover, expanding $(A+B)^k$ and cycling the trace verifies $\sum_{i,j} W_{ij}(a_i+b_j)^k = \Tr(A+B)^k$ for $k \in \{0,1,2,3\}$; for $k=3$,
+For the equality characterization, note that $s \mapsto \Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2$ is nonnegative and continuous on each open connected component of $\R \setminus \mathcal{E}$, so its integral vanishes if and only if $(Z_s)_- P_s = 0$ and $(Z_s)_+ Q_s = 0$ for every $s \notin \mathcal{E}$ (and hence for every $s \in \R$ by right-continuity of $Z_s$, $P_s$, and $Q_s$). If $[A, B] = 0$, simultaneous diagonalization shows directly that $R(s) = L(s)$ for all $s$. Moreover, expanding $(A+B)^k$ and cycling the trace verifies $\sum_{i,j} W_{ij}(a_i+b_j)^k = \Tr(A+B)^k$ for $k \in \{0,1,2,3\}$; for $k=3$,
 \[
   \Tr(A+B)^3 = \Tr(A^3) + 3\Tr(A^2 B) + 3\Tr(A B^2) + \Tr(B^3) = \sum_{i,j} W_{ij}(a_i + b_j)^3.
 \]
@@ -363,7 +363,7 @@ The pair sums are $s_1 := x_0+h$, $s_2 := x_0-h$, and $m_1 = m_2 := x_0$, with o
 Meanwhile, expanding $A + B(\theta)$ to order $\theta^2$ gives
 \[
   A + B(\theta)
-  = \begin{pmatrix} x_0 + h - h\theta^2 & -h\theta \\ -h\theta & x_0 - h + h\theta^2 \end{pmatrix} + O(\theta^3),
+  = \begin{pmatrix} x_0 + h - h\theta^2 & h\theta \\ h\theta & x_0 - h + h\theta^2 \end{pmatrix} + O(\theta^3),
 \]
 whose eigenvalues satisfy $\lambda_1(\theta) = (x_0 + h) - \frac{h}{2}\theta^2 + O(\theta^4)$ and $\lambda_2(\theta) = (x_0 - h) + \frac{h}{2}\theta^2 + O(\theta^4)$ (directly from $\Tr(A+B(\theta)) = 2x_0$ and $\det(A+B(\theta)-x_0 I) = -h^2\cos^2\theta = -h^2 + h^2\theta^2 + O(\theta^4)$, giving $\lambda_{1,2} = x_0 \pm h\cos\theta$). Hence
 \[
@@ -540,7 +540,7 @@ For $d = 1, 2, 3$, $2d^2 - 9d + 6$ takes the values $-1, -4, -3 < 0$, so $P_d(2d
 \begin{equation}\label{eq:Pd-shift}
   P_d(2d + y) = y^3 + 6(d - 2)y^2 + (12d^2 - 42d + 24)y + 4d(2d^2 - 9d + 6).
 \end{equation}
-For every integer $d \ge 4$: $d - 2 \ge 2 > 0$, $12d^2 - 42d + 24 = 6(2d-1)(d-3) + 6 \ge 48 > 0$, and $2d^2 - 9d + 6 = (2d-1)(d-4) + 2 \ge 2 > 0$. Thus every coefficient of \eqref{eq:Pd-shift} is strictly positive, so $P_d(x) > 0$ and $D_d(v) < 0$ for all $v \ge 4d$ and all $d \ge 4$. Consequently, $M_3(v)/v^p$ is strictly decreasing on $[4d, \infty)$, and its global maximizer $v_d$ must lie strictly inside $(0, 4d)$ (as $M_3(v)/v^p \to L_{3,d}^{\mathrm{cl}} > 0$ at $0^+$ and increases on $(0,4]$ by Lemma~\ref{lem:inband-small} below).
+For every integer $d \ge 4$: $d - 2 \ge 2 > 0$, $12d^2 - 42d + 24 = 6(2d-1)(d-3) + 6 \ge 48 > 0$, and $2d^2 - 9d + 6 = (2d-1)(d-4) + 2 \ge 2 > 0$. Thus every coefficient of \eqref{eq:Pd-shift} is strictly positive, so $P_d(x) > 0$ and $D_d(v) < 0$ for all $v \ge 4d$ and all $d \ge 4$. Since $D_d$ is continuous at $v = 4d$ with $D_d(4d) = -\frac{d}{2}P_d(2d) < 0$, the quotient $M_3(v)/v^p$ is strictly decreasing on $[4d - \delta, \infty)$ for some $\delta > 0$, so every global maximizer $v_d$ must lie strictly inside $(0, 4d)$ (as $M_3(v)/v^p \to L_{3,d}^{\mathrm{cl}} > 0$ at $0^+$ and increases on $(0,4]$ by Lemma~\ref{lem:inband-small} below).
 \end{proof}
 
 \subsection{Global In-Band Monotonicity and Algebraic Exactness for \texorpdfstring{$d = 1, 2, 3$}{d = 1, 2, 3}}
@@ -773,7 +773,7 @@ The first term peaks at $z = [0.24(2b+1)]^{-1/2}$, and 320-bit Arb verifies the 
 
 \emph{Excluding $1/4 \le T \le 1.3$ and $m \le 0.9$:} Subdivide $[1/4, 1.3]$ into subintervals $[\ell, h]$ of width $10^{-4}$. At the right endpoint $h$, let $a$ and $c$ be the peak and pair upper bounds from \eqref{eq:peak-pair}. Whenever $a \ge c - a \ge 1 - c$, the sorted weights $\{u_j^2\}$ are majorized by $(a, c-a, 1-c, 0, \dots)$, so by convexity of $t \mapsto t^s$, $\sum u_j^{2s} \le a^s + (c-a)^s + (1-c)^s$. Dividing the $b$-th power by $\sqrt{\ell}$ yields an upper bound strictly below $0.741069 < 0.743$ across all 10{,}500 subintervals. Likewise, if $T > 1.3$ and $m \le 0.9$, majorization by $(0.9, 0.1, 0, \dots)$ gives $(0.9^s + 0.1^s)^b / \sqrt{1.3} < 0.743$. Thus every vector with $Q_b(u) > 0.743$ satisfies $T(u) > 1.3$ and $m > 0.9$.
 
-\emph{Step 3: Attainment, exponential tail decay, and finite-window interval enclosure.} For any $\gamma \in [2.825, 2.827]$ with $K_b > 0.743$, let $\{u^{(k)}\}$ be a maximizing sequence translated so that $(u^{(k)}_0)^2 = \max_j (u^{(k)}_j)^2 > 0.9$, and pass to a subsequence converging weakly in $\ell^2(\Z)$ to a nonzero limit $u$ with convergent kinetic energies $T(u^{(k)}) \to T_\infty$. Write $r^{(k)} := u^{(k)} - u \rightharpoonup 0$. By weak convergence and boundedness of $H_0$, $1 = \norm{u}_2^2 + \norm{r^{(k)}}_2^2 + o(1)$, $T_\infty = T(u) + T(r^{(k)}) + o(1)$, and by Br\'ezis--Lieb splitting $\sum |u^{(k)}_j|^q = \sum |u_j|^q + \sum |r^{(k)}_j|^q + o(1)$. Let $M := \norm{u}_2^2 \in (0.9, 1]$. By homogeneity of $K_b$, $\sum |u_j|^q \le K_b^{1/b} M^{\gamma/b} T(u)^{1/(2b)}$ and $\sum |r^{(k)}_j|^q \le K_b^{1/b} (1-M)^{\gamma/b} T(r^{(k)})^{1/(2b)} + o(1)$. Bounding $T(u), T(r^{(k)}) \le T_\infty$ gives $1 \le M^{\gamma/b} + (1-M)^{\gamma/b}$, which since $\gamma/b > 1$ forces $M = 1$. Hence $u^{(k)} \to u$ strongly in $\ell^2(\Z)$ and $u$ attains $K_b$.
+\emph{Step 3: Attainment, exponential tail decay, and finite-window interval enclosure.} For any $\gamma \in [2.825, 2.827]$ with $K_b > 0.743$, let $\{u^{(k)}\}$ be a maximizing sequence translated so that $(u^{(k)}_0)^2 = \max_j (u^{(k)}_j)^2 > 0.9$, and pass to a subsequence converging weakly in $\ell^2(\Z)$ to a nonzero limit $u$ with convergent kinetic energies $T(u^{(k)}) \to T_\infty$. Write $r^{(k)} := u^{(k)} - u \rightharpoonup 0$. By weak convergence and boundedness of $H_0$, $1 = \norm{u}_2^2 + \norm{r^{(k)}}_2^2 + o(1)$, $T_\infty = T(u) + T(r^{(k)}) + o(1)$, and by Br\'ezis--Lieb splitting $\sum |u^{(k)}_j|^q = \sum |u_j|^q + \sum |r^{(k)}_j|^q + o(1)$. Let $M := \norm{u}_2^2 \in [0.9, 1]$. By homogeneity of $K_b$, $\sum |u_j|^q \le K_b^{1/b} M^{\gamma/b} T(u)^{1/(2b)}$ and $\sum |r^{(k)}_j|^q \le K_b^{1/b} (1-M)^{\gamma/b} T(r^{(k)})^{1/(2b)} + o(1)$. Bounding $T(u), T(r^{(k)}) \le T_\infty$ gives $1 \le M^{\gamma/b} + (1-M)^{\gamma/b}$, which since $\gamma/b > 1$ forces $M = 1$. Hence $u^{(k)} \to u$ strongly in $\ell^2(\Z)$ and $u$ attains $K_b$.
 
 At any maximizer $u \ge 0$ with $u_0^2 = m > 0.9$, Euler--Lagrange stationarity for the homogeneous quotient $Q_b$ gives
 \[
@@ -899,7 +899,7 @@ which is strictly negative definite in every perturbation direction $\eta \neq 0
 \section{Formal Verification, Exact-\texorpdfstring{$\Q$}{Q} Certification, and Reproducibility}
 \label{sec:formal}
 
-All computational and formal components of this work are archived in the public MIT-licensed companion repository \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}} (release tag \texttt{v1.0.0}) and structured into three independent verification layers:
+All computational and formal components of this work are archived in the public MIT-licensed companion repository \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}} (release tag \texttt{v1.0.1}) and structured into three independent verification layers:
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
   \item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0 formalization} (\texttt{DiscreteLT.lean} and \texttt{AuditAxioms.lean} in \texttt{lean/}): compiles via \texttt{lake build} and \texttt{lake env lean} with warnings as errors (\texttt{-DwarningAsError=true}), zero external dependencies (\texttt{Init} only), zero warnings, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, and zero \texttt{trustCompiler} (every theorem depends only on \texttt{[]} or \texttt{[propext, Quot.sound]}). Table~\ref{tab:lean-audit} lists all 11 audited theorems.

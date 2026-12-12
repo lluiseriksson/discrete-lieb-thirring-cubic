@@ -1,12 +1,12 @@
 # Sharp Discrete Lieb–Thirring Constants for $\gamma \ge 3$, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition, and Refutation of the Discrete Binary Dichotomy on $\mathbb{Z}$
 
-[![AIRR Record](https://img.shields.io/badge/AIRR-ARR--2026--CHEQPWD7ZF86W042-1f6feb)](https://airr.science/papers/ARR-2026-CHEQPWD7ZF86W042/)
+[![AIRR Record](https://img.shields.io/badge/AIRR-ARR--2026--7G9DXCRW499C6V77-1f6feb)](https://airr.science/papers/ARR-2026-7G9DXCRW499C6V77/)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-green.svg)](LICENSE)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20pure--Init-blueviolet.svg)](lean/DiscreteLT.lean)
 
 Companion verification repository for:
 
-> **Lluis Eriksson**, *Sharp Discrete Lieb–Thirring Constants for $\gamma \ge 3$, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition at $d=4$, and Unconditional Refutation of the Discrete Binary Dichotomy on $\mathbb{Z}$*, AIRR Working Paper [`ARR-2026-CHEQPWD7ZF86W042`](https://airr.science/papers/ARR-2026-CHEQPWD7ZF86W042/) (2026).
+> **Lluis Eriksson**, *Sharp Discrete Lieb–Thirring Constants for $\gamma \ge 3$, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition at $d=4$, and Unconditional Refutation of the Discrete Binary Dichotomy on $\mathbb{Z}$*, AIRR Working Paper [`ARR-2026-7G9DXCRW499C6V77`](https://airr.science/papers/ARR-2026-7G9DXCRW499C6V77/) (2026).
 
 ## Summary of Main Results
 
