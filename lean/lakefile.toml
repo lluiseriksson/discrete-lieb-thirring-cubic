@@ -1,0 +1,7 @@
+name = "discrete_lt"
+version = "0.1.0"
+defaultTargets = ["DiscreteLT"]
+
+[[lean_lib]]
+name = "DiscreteLT"
+moreLeanArgs = ["-DwarningAsError=true"]

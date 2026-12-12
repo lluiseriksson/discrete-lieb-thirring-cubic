@@ -1,0 +1,942 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=1.18in,right=1.05in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\sigma}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\Fnorm}[1]{\lVert #1 \rVert_{\mathrm{F}}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title{\bfseries Sharp Discrete Lieb--Thirring Constants for $\gamma \ge 3$, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition at $d=4$, and Unconditional Refutation of the Discrete Binary Dichotomy on $\mathbb{Z}$}
+
+\author{
+  \textbf{Lluis Eriksson}\\[4pt]
+  Independent Researcher, \"Ostersund, Sweden\\
+  \texttt{editor@airr.science}
+}
+
+\date{December 12, 2026\\[6pt]
+\small
+AIRR Working Paper \href{https://airr.science/papers/ARR-2026-CHEQPWD7ZF86W042/}{\texttt{ARR-2026-CHEQPWD7ZF86W042}} (v1) $\cdot$ Manuscript license: CC-BY-4.0\\
+Code \& Lean 4.36.0 repository (MIT, \texttt{v1.0.0}): \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the sharp Lieb--Thirring constants for the discrete Schr\"odinger operator $-\Delta - V$ on $\Z^d$ for all dimensions $d \ge 1$ and moments $\gamma \ge 3$, and uncover three lattice phenomena with no continuum counterpart on $\R^d$.
+First, building on the convex-second-derivative matrix trace inequality of Kumar and Meka (2026), we establish an independent exact nonnegative simultaneous-truncation remainder for $f(t)=t_+^3$,
+\[
+  \sum_{i,j} W_{ij}(a_i+b_j)_+^3 - \Tr(A+B)_+^3
+  = 3\int_{\R} \Bigl(\Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2\Bigr)\,ds,
+\]
+prove via $2\times 2$ second variation that convexity of $f''$ (and $\gamma \ge 3$ for $t_+^\gamma$) is both necessary and sufficient, and derive all-dimension commutator SOS identities for $\Delta_4, \Delta_6, \Delta_8$.
+Second, we prove that for all $d \ge 1$ and $\gamma \ge 3$, $L_{\gamma,d}^{\mathrm{disc}} = W_{\gamma,d} := \sup_{v>0} \E[(v-S_d)_+^\gamma]/v^{\gamma+d/2} \le \kappa_*^d(4\pi\gamma)^{-d/2}$, with exponential asymptotic divergence $\lim_{\gamma\to\infty} L_{\gamma,d}^{\mathrm{disc}}/L_{\gamma,d}^{\mathrm{cl}} = \kappa_*^d$, where $\kappa_* = \sup_{u>0}\sqrt{2\pi u}\,e^{-u}I_0(u) = 1.1751633720\ldots > 1$.
+Third, at $\gamma=3$, we prove a universal band-edge dimensional transition at $d=4$: $P_d(2d)=4d(2d^2-9d+6)$ flips sign between $d=3$ and $d=4$, making $v_d > 4d$ algebraic for $d \in \{1,2,3\}$ while forcing $v_d < 4d$ strictly in-band for every $d \ge 4$; for $d=4$ we establish an exact simplex-series formula certifying $v_4 = 15.17459929\ldots < 16$ and $W_{3,4} = 0.00067299834\ldots > 11/16384$.
+Fourth, in $d=1$ we certify the exact single-site and unrestricted single-bound-state crossings $\gamma_{\mathrm{site}} = 2.6233718465\ldots$ and $\gamma_{\mathrm{one}} \in (2.82593292038749319, 2.82593292038749320)$ (via Legendre duality with discrete Gagliardo--Nirenberg), and prove in exact-$\Q$ that $L_{3/2,1}^{(1),\mathrm{disc}} > 1/4 = S_{\mathrm{site}}(3/2) > W_{3/2,1} > 3/16 = L_{3/2,1}^{\mathrm{cl}}$.
+Fifth, we unconditionally refute the discrete binary dichotomy $L_{\gamma,1}^{\mathrm{disc}} = \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ on $\Z$: a finite alternating potential $(a,b)=(10.837,2.498)$ beats $W_{\gamma,1}$ on all of $[2.62, 2.9281]$ by certified log-concavity, proving $L_{\gamma,1}^{\mathrm{disc}} > \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ on $[\gamma_{\mathrm{one}}, 2.9281]$.
+All algebraic cores are certified by an AST-pure zero-float verifier, analytic enclosures by 320-bit Arb arithmetic, and 11 theorems are formally proved in standalone pure-\texttt{Init} Lean~4.36.0 (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+\subsection{Background: Continuum vs.\ Discrete Lieb--Thirring Constants}
+
+For a nonnegative potential $V$ on $\R^d$, the classical Lieb--Thirring inequality \cite{LiebThirring1975,LiebThirring1976} bounds the $\gamma$-th Riesz mean of the negative eigenvalues $-\lambda_j < 0$ of the Schr\"odinger operator $-\Delta - V$ by
+\begin{equation}\label{eq:lt-cont}
+  \Tr(-\Delta - V)_-^\gamma \le L_{\gamma,d} \int_{\R^d} V(x)^{\gamma+d/2}\,dx,
+\end{equation}
+where $t_- := \max(-t, 0)$ and $t_+ := \max(t, 0)$. By scale invariance on $\R^d$, the sharp constant $L_{\gamma,d}$ always satisfies $L_{\gamma,d} \ge \max(L_{\gamma,d}^{(1)}, L_{\gamma,d}^{\mathrm{cl}})$, where
+\begin{equation}\label{eq:lt-cl}
+  L_{\gamma,d}^{\mathrm{cl}}
+  = \frac{1}{(2\pi)^d} \int_{\R^d} (1 - |\xi|^2)_+^\gamma\,d\xi
+  = \frac{\Gamma(\gamma+1)}{(4\pi)^{d/2}\,\Gamma(\gamma+1+d/2)}
+\end{equation}
+is the semiclassical (Weyl) constant and $L_{\gamma,d}^{(1)}$ is the single-bound-state constant obtained by replacing $\Tr(-\Delta - V)_-^\gamma$ with $\norm{(-\Delta - V)_-}_{\mathrm{op}}^\gamma$. A central paradigm of the continuum theory is the \emph{Lieb--Thirring binary dichotomy conjecture} \cite{LiebThirring1976,FrankLaptevWeidl2022}:
+\[
+  L_{\gamma,d} \stackrel{?}{=} \max\bigl(L_{\gamma,d}^{(1)},\, L_{\gamma,d}^{\mathrm{cl}}\bigr).
+\]
+In the continuum, Laptev and Weidl \cite{LaptevWeidl2000} proved that $L_{\gamma,d} = L_{\gamma,d}^{\mathrm{cl}}$ for all $d \ge 1$ and all $\gamma \ge 3/2$ (building on Aizenman--Lieb lifting \cite{AizenmanLieb1978}), while Hundertmark, Lieb, and Thomas / Hundertmark, Laptev, and Weidl \cite{HundertmarkLaptevWeidl2000} established $L_{1/2,1} = L_{1/2,1}^{(1)} = 1/2$; see also \cite{FrankHundertmarkJexNam2021,FrankLaptevWeidl2022} for the current state of the art below $\gamma=3/2$.
+
+On the integer lattice $\Z^d$, consider the discrete Laplacian with unit hopping,
+\[
+  (H_0 u)(x) = (-\Delta_{\Z^d} u)(x) = \sum_{|y-x|_1 = 1} \bigl(u(x) - u(y)\bigr),
+\]
+acting on $\ell^2(\Z^d)$ with counting measure, and a nonnegative potential $V : \Z^d \to [0,\infty)$ (for signed potentials, replacing $V$ by $V_+$ only increases the negative eigenvalues of $H_0 - V$). The Fourier symbol of $H_0$ is the bounded dispersion relation
+\[
+  S_d(\theta) = \sum_{k=1}^d (2 - 2\cos\theta_k), \qquad \theta \in [0,\pi]^d,
+\]
+whose spectrum is the bounded Brillouin band $\spec(H_0) = [0, 4d]$. For $\gamma > 0$ (with $\gamma \ge 1/2$ in $d=1$, $\gamma > 0$ in $d=2$, and $\gamma \ge 0$ in $d \ge 3$), discrete Lieb--Thirring inequalities of the form
+\begin{equation}\label{eq:lt-disc}
+  \Tr(V - H_0)_+^\gamma \le L_{\gamma,d}^{\mathrm{disc}} \sum_{x \in \Z^d} V(x)^{\gamma + d/2}
+\end{equation}
+have been studied extensively for Jacobi matrices and lattice Schr\"odinger operators \cite{HundertmarkSimon2002,DamanikHundertmarkSimon2003,RozenblumSolomyak2009}. However, because the lattice spacing breaks continuum dilation invariance, constant cube potentials $V = v\,\mathbf{1}_{\{1,\dots,m\}^d}$ produce a depth-dependent Weyl ratio as $m \to \infty$:
+\begin{equation}\label{eq:weyl-env}
+  M_{\gamma,d}(v) := \E\bigl[(v - S_d)_+^\gamma\bigr],
+  \qquad
+  W_{\gamma,d} := \sup_{v > 0} \frac{M_{\gamma,d}(v)}{v^{\gamma + d/2}},
+\end{equation}
+where $\theta_1,\dots,\theta_d$ are independent and uniform on $[0,\pi]$. In the weak-potential limit $v \to 0^+$, the dispersion $S_d(\theta) \sim |\theta|^2$ recovers $M_{\gamma,d}(v)/v^{\gamma+d/2} \to L_{\gamma,d}^{\mathrm{cl}}$, so $W_{\gamma,d} > L_{\gamma,d}^{\mathrm{cl}}$ strictly (proved in Section~\ref{sec:band-transition}). Moreover, just as in the continuum, one always has
+\[
+  L_{\gamma,d}^{\mathrm{disc}} \ge \max\bigl(L_{\gamma,d}^{(1),\mathrm{disc}},\, W_{\gamma,d}\bigr),
+\]
+where $L_{\gamma,d}^{(1),\mathrm{disc}} := \sup_{V \ge 0} \norm{(V - H_0)_+}_{\mathrm{op}}^\gamma / \sum_x V(x)^{\gamma+d/2}$ is the sharp single-bound-state constant on $\Z^d$.
+
+This raises four fundamental questions on $\Z^d$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item For which $\gamma$ and $d$ is the sharp discrete Lieb--Thirring constant $L_{\gamma,d}^{\mathrm{disc}}$ equal to the discrete Weyl envelope $W_{\gamma,d}$, and how does $L_{\gamma,d}^{\mathrm{disc}}/L_{\gamma,d}^{\mathrm{cl}}$ behave as $\gamma \to \infty$?
+  \item Does the maximizing depth $v_d$ of $W_{\gamma,d}$ at the threshold $\gamma = 3$ lie above the Brillouin band top $4d$ (making $W_{3,d}$ algebraic) or inside the band $[0, 4d]$?
+  \item In $d=1$, where does the single-bound-state constant $L_{\gamma,1}^{(1),\mathrm{disc}}$ cross $W_{\gamma,1}$, and what happens to the continuum critical exponent $\gamma_c = 3/2$?
+  \item Does the discrete binary dichotomy $L_{\gamma,1}^{\mathrm{disc}} = \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ hold on $\Z$?
+\end{enumerate}
+
+The present paper answers all four questions completely for $\gamma \ge 3$ and settles the fourth question in the negative on an explicit continuous interval below $\gamma = 3$.
+
+\subsection{Statements of the Main Theorems}
+
+For $n \times n$ complex Hermitian matrices $A = P\operatorname{diag}(a)P^*$ and $B = Q\operatorname{diag}(b)Q^*$ with unitary $P, Q$, define the doubly stochastic overlap matrix $W_{ij} := |(P^* Q)_{ij}|^2$. For any function $f : \R \to \R$, compare the matrix trace $\Tr f(A+B)$ with the overlap-weighted scalar sum $\sum_{i,j=1}^n W_{ij} f(a_i + b_j)$.
+
+\begin{remark}[Explicit attribution to Kumar and Meka (2026)]
+\label{rem:km-attribution}
+The general matrix trace inequality $\Tr f(A+B) \le \sum_{i,j} W_{ij} f(a_i+b_j)$ for functions $f$ with convex second derivative was established by R.\ Kumar and R.\ Meka \cite[Theorems~4 and~9]{KumarMeka2026} (arXiv:2611.33774, November 2026) via spectral caps/floors and subgradient estimates, recovering the Golden--Thompson inequality \cite{Golden1965,Thompson1965} and even-power binomial bounds. We make \emph{no priority claim} on that base trace inequality. Our contributions in Theorem~\ref{thm:cubic-remainder} are (i) an independent exact nonnegative Frobenius-squared integral identity for the cubic remainder obtained by differentiating along two simultaneously truncated spectra, together with its exact equality characterization; (ii) a complete necessity-and-sufficiency characterization showing that convexity of $f''$ (and $\gamma \ge 3$ for $t_+^\gamma$) is sharp already for $2\times 2$ real symmetric matrices; and (iii) explicit all-dimension commutator sum-of-squares identities for the fourth, sixth, and eighth moments. Theorems~\ref{thm:sharp-lt}--\ref{thm:refutation} on discrete Lieb--Thirring constants on $\Z^d$ are entirely new.
+\end{remark}
+
+\begin{theorem}[Exact Simultaneous-Truncation Cubic Remainder, Necessary-and-Sufficient Sharpness, and Commutator SOS Identities]
+\label{thm:cubic-remainder}
+Let $A, B \in \C^{n\times n}$ be complex Hermitian matrices with spectral decompositions $A = P\operatorname{diag}(a)P^*$, $B = Q\operatorname{diag}(b)Q^*$, and overlap weights $W_{ij} = |(P^*Q)_{ij}|^2$. Set $E := -B$, and for $s \in \R$ define the simultaneous spectral upper truncations and active spectral projections
+\[
+  X_s := \min(A, sI), \qquad Y_s := \min(E, sI), \qquad Z_s := X_s - Y_s,
+\]
+\[
+  P_s := \mathbf{1}_{(s,\infty)}(A), \qquad Q_s := \mathbf{1}_{(s,\infty)}(E).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \textup{(Exact nonnegative cubic remainder.)} One has the exact identity
+  \begin{equation}\label{eq:cubic-rem}
+    \sum_{i,j=1}^n W_{ij}(a_i + b_j)_+^3 - \Tr(A+B)_+^3
+    = 3\int_{\R} \Bigl(\Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2\Bigr)\,ds \ge 0.
+  \end{equation}
+  Equality holds in \eqref{eq:cubic-rem} if and only if $(Z_s)_- P_s = 0$ and $(Z_s)_+ Q_s = 0$ for every $s \in \R$; in particular, equality holds whenever $[A,B]=0$, or whenever $a_i + b_j \ge 0$ for all $(i,j)$ with $W_{ij}>0$ (which forces $A+B \ge 0$), or whenever $a_i+b_j \le 0$ for all $(i,j)$ with $W_{ij}>0$ (which forces $A+B \le 0$). Moreover, the absolute-cube gap satisfies $\sum_{i,j} W_{ij}|a_i+b_j|^3 - \Tr|A+B|^3 = 2\bigl(\sum_{i,j} W_{ij}(a_i+b_j)_+^3 - \Tr(A+B)_+^3\bigr)$.
+  \item \textup{(Exact if-and-only-if characterization and sharpness of $\gamma=3$.)} For $f \in C^2(\R)$, the inequality $\Tr f(A+B) \le \sum_{i,j} W_{ij} f(a_i+b_j)$ holds for all $n \ge 1$ and all $n\times n$ Hermitian $A,B$ if and only if $f''$ is convex on $\R$. In particular, for $f(t) = t_+^\gamma$ ($\gamma > 0$), the trace inequality holds for all Hermitian matrices if and only if $\gamma \ge 3$ (failing already for $2\times 2$ real symmetric matrices for every $0 < \gamma < 3$).
+  \item \textup{(All-dimension commutator SOS identities.)} Setting $C := A+B$, $D := (A-B)/2$, $JX := (CX+XC)/2$, $KX := [D,X]$, and $\Delta_k := \sum_{i,j} W_{ij}(a_i+b_j)^k - \Tr(A+B)^k$, we have $\Delta_k = 0$ for $k \in \{0,1,2,3\}$ and
+  \begin{align}
+    \Delta_4 &= \Fnorm{KC}^2, \label{eq:delta4}\\
+    \Delta_6 &= \Fnorm{K^2 C}^2 + \tfrac{15}{4}\Fnorm{K(C^2)}^2 + \tfrac{1}{2}\Fnorm{[C, KC]}^2, \label{eq:delta6}\\
+    \Delta_8 &= \Fnorm{JM + KN}^2 + \Fnorm{K(C^3) + KM + JN}^2 \nonumber\\
+             &\quad + 2\ip{K(C^5)}{KC} + 3\ip{K(C^4)}{K(C^2)} \ge 0, \label{eq:delta8}
+  \end{align}
+  where $M := K^2 C$ and $N := \tfrac{3}{2}K(C^2)$, and both inner products in \eqref{eq:delta8} are manifestly nonnegative in a $C$-eigenbasis.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Sharp Discrete Lieb--Thirring Constants for $\gamma \ge 3$ and Exponential Dimensional Divergence]
+\label{thm:sharp-lt}
+For every dimension $d \ge 1$, every moment $\gamma \ge 3$, and every nonnegative potential $V \in \ell^{\gamma + d/2}(\Z^d)$,
+\begin{equation}\label{eq:sharp-lt}
+  \Tr(V - H_0)_+^\gamma
+  \le \sum_{x \in \Z^d} M_{\gamma,d}(V_x)
+  \le W_{\gamma,d} \sum_{x \in \Z^d} V_x^{\gamma + d/2}.
+\end{equation}
+The constant $W_{\gamma,d}$ is sharp on $\Z^d$: $L_{\gamma,d}^{\mathrm{disc}} = W_{\gamma,d}$ for all $d \ge 1$ and $\gamma \ge 3$. Moreover, for every $d \ge 1$ and $\gamma > 0$,
+\begin{equation}\label{eq:non-asymp-bessel}
+  W_{\gamma,d} \le \left(\frac{\kappa_*}{\sqrt{4\pi\gamma}}\right)^d,
+  \qquad
+  \kappa_* := \sup_{u > 0} \sqrt{2\pi u}\,e^{-u} I_0(u) = 1.175163372073964564\ldots,
+\end{equation}
+where $I_0$ is the modified Bessel function of the first kind (attaining its unique maximum at $u_* = 0.789978421343567958\ldots$), and as $\gamma \to \infty$ the ratio of sharp discrete to continuum Lieb--Thirring constants diverges exponentially in the dimension:
+\begin{equation}\label{eq:asymp-kappa}
+  \lim_{\gamma \to \infty} \frac{L_{\gamma,d}^{\mathrm{disc}}}{L_{\gamma,d}^{\mathrm{cl}}} = \kappa_*^d.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Algebraic Constants in $d=1,2,3$ and Universal Band-Edge Dimensional Transition at $d=4$]
+\label{thm:band-transition}
+Fix $\gamma = 3$, and set $P_d(x) := x^3 - 12x^2 + (24 + 6d)x - 24d$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \textup{(Universal band-top sign flip at $d=4$.)} At the top of the Brillouin band $v = 4d$ ($x = v - 2d = 2d$),
+  \begin{equation}\label{eq:Pd-band-top}
+    P_d(2d) = 4d(2d^2 - 9d + 6),
+  \end{equation}
+  which equals $-4, -32, -36 < 0$ for $d = 1, 2, 3$ and is strictly positive for every $d \ge 4$ (with $P_4(8) = 32$). Furthermore, for every $d \ge 4$ and every $y \ge 0$, $P_d(2d + y) > 0$, so the quotient $M_{3,d}(v)/v^{3+d/2}$ is strictly decreasing on $[4d, \infty)$ and its global maximizer $v_d$ lies strictly inside the Brillouin band $(0, 4d)$.
+  \item \textup{(Exact algebraic constants for $d = 1, 2, 3$.)} For $d \in \{1, 2, 3\}$, $v_d = x_d + 2d > 4d$ is the unique global maximizer of $M_{3,d}(v)/v^{3+d/2}$ on $(0,\infty)$, where $x_d$ is the unique real root of $P_d(x) = 0$ in $(2d, \infty)$, and
+  \begin{equation}\label{eq:W3-alg}
+    L_{3,d}^{\mathrm{disc}} = W_{3,d} = \frac{x_d^3 + 6d x_d}{(x_d + 2d)^{3+d/2}} \qquad (d = 1, 2, 3).
+  \end{equation}
+  \item \textup{(In-band maximizer and simplex series for $d = 4$.)} For $d = 4$, the restricted maximum on $[16,\infty)$ is $11/16384 = 0.00067138671875$ attained at $v = 16$, whereas the global maximizer $v_4$ is the unique root in $(15, 16)$ of $D_4(v) = -2P_4(v-8) - 3v M_{2,4}(16-v) - 5 M_{3,4}(16-v) = 0$, with exact convergent representation
+  \begin{equation}\label{eq:W3-d4}
+  \begin{split}
+    L_{3,4}^{\mathrm{disc}} = W_{3,4}
+    &= \frac{(v_4 - 8)^3 + 24(v_4 - 8) + T(16 - v_4)}{v_4^5}, \\
+    T(w) &= \frac{w^5}{320\pi^2}\sum_{n=0}^{\infty} c_n \Bigl(\frac{w}{4}\Bigr)^n,
+    \qquad
+    c_n = \frac{1}{(6)_n}\sum_{k_1+\cdots+k_4=n}\prod_{i=1}^4 \frac{(1/2)_{k_i}^2}{k_i!} \in (0, 1].
+  \end{split}
+  \end{equation}
+  Certified numerical enclosures appear in Table~\ref{tab:W3-values}; in particular,
+  $v_4 = 15.17459929\ldots$ and $W_{3,4} = 0.00067299834\ldots > 11/16384$,
+  strictly excluding the tail-dropped spurious root $12 + \sqrt[3]{32}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest scope on $W_{3,4}$]
+Theorem~\ref{thm:band-transition}(c) gives an exact convergent series characterization and 63-digit certified enclosures for $(v_4, W_{3,4})$, and rules out the naive algebraic value obtained by dropping $T(16-v_4)$. We make no claim that $W_{3,4}$ is algebraic or transcendental.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Certified sharp discrete Lieb--Thirring constants $L_{3,d}^{\mathrm{disc}} = W_{3,d}$ and maximizing depths $v_d$ at $\gamma=3$ (verified to 63+ digits by 320-bit Arb arithmetic; $d=1,2,3$ also bracketed to 15 digits in exact-$\Q$ and Lean~4.36.0). Note the band-edge transition between $d=3$ ($v_3 > 12$) and $d=4$ ($v_4 < 16$).}
+\label{tab:W3-values}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$d$ & $4d$ & Maximizing depth $v_d$ & Regime & Sharp constant $L_{3,d}^{\mathrm{disc}} = W_{3,d}$ \\
+\midrule
+$1$ & $4$  & $10.946621276662894401\ldots$ & $v_1 > 4$ (algebraic)  & $0.177373766298412232300302\ldots$ \\
+$2$ & $8$  & $12.391646690891294306\ldots$ & $v_2 > 8$ (algebraic)  & $0.029333393668406572905082\ldots$ \\
+$3$ & $12$ & $13.798069601441412882\ldots$ & $v_3 > 12$ (algebraic) & $0.004564417216647044180974\ldots$ \\
+$4$ & $16$ & $15.174599292425536542\ldots$ & $v_4 < 16$ (in-band)   & $0.000672998343152964640884\ldots$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact 1D Crossovers, Discrete Gagliardo--Nirenberg Duality, and Breakdown of $\gamma_c = 3/2$]
+\label{thm:crossovers}
+Consider $d = 1$ and $\gamma > 1/2$, with $p := \gamma + 1/2$ and $b := \gamma - 1/2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \textup{(Single-site crossing.)} Optimizing over single-site wells $V = v\,\delta_0$ gives $S_{\mathrm{site}}(\gamma) = (4\gamma - 2)^\gamma (16\gamma^2 - 4)^{-p/2}$. The ratio $W_{\gamma,1}/S_{\mathrm{site}}(\gamma)$ is strictly increasing on $(1/2,\infty)$ and crosses $1$ at the unique point
+  \[
+    \gamma_{\mathrm{site}} = 2.62337184658652890017451036406198523376480765911118\ldots.
+  \]
+  \item \textup{(Unrestricted single-bound-state crossing and Legendre duality.)} Optimizing the lowest eigenvalue over all $V \ge 0$ on $\Z$ yields $L_{\gamma,1}^{(1),\mathrm{disc}} = C_\gamma K_b$, where $C_\gamma := \gamma^\gamma/(\sqrt{2}\,p^p)$ and
+  \[
+    K_b := \sup_{\norm{u}_{\ell^2(\Z)} = 1} \frac{\bigl(\sum_{j\in\Z} |u_j|^{2+2/b}\bigr)^b}{\sqrt{\sum_{j\in\Z}|u_{j+1}-u_j|^2}}
+  \]
+  is the sharp 1D discrete Gagliardo--Nirenberg constant (recovering Weinstein's quintic DNLS threshold \cite{Weinstein1999} at $\gamma=1$, $2+2/b=6$). The ratio $W_{\gamma,1}/L_{\gamma,1}^{(1),\mathrm{disc}}$ is continuous and strictly increasing on $(1/2,\infty)$, and crosses $1$ at a unique point $\gamma_{\mathrm{one}}$ satisfying
+  \begin{equation}\label{eq:gamma-one}
+    2.82593292038749319 < \gamma_{\mathrm{one}} < 2.82593292038749320.
+  \end{equation}
+  \item \textup{(Exact breakdown of the continuum threshold $\gamma_c = 3/2$.)} At $\gamma = 3/2$, where the continuum theory has $L_{3/2,1} = L_{3/2,1}^{(1)} = L_{3/2,1}^{\mathrm{cl}} = 3/16$, the discrete constants strictly separate into four distinct values:
+  \begin{equation}\label{eq:gamma-3-2-chain}
+    L_{3/2,1}^{(1),\mathrm{disc}} > \frac{1}{4} = S_{\mathrm{site}}(3/2) > W_{3/2,1} > \frac{3}{16} = L_{3/2,1}^{\mathrm{cl}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional Refutation of the Discrete Binary Dichotomy on $\Z$]
+\label{thm:refutation}
+For every integer $N \ge 1$, define the finite alternating (period-2 dimerized) potential $V^{(N)}$ supported on $\{1,\dots,2N\} \subset \Z$ by $V^{(N)}_{2j-1} = a := 10.837$ and $V^{(N)}_{2j} = b := 2.498$ ($1 \le j \le N$), with $V^{(N)}_x = 0$ elsewhere, and let
+\[
+  R_N(\gamma) := \frac{\Tr\bigl((V^{(N)} - H_0)_+^\gamma\bigr)}{\sum_{x\in\Z} (V^{(N)}_x)^{\gamma+1/2}}
+\]
+denote its Lieb--Thirring quotient on $\Z$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item At $2N = 200$ sites and $\gamma = 2.9 > \gamma_{\mathrm{one}}$, $R_{100}(2.9) > 0.1800148089 > 0.1799739856 > W_{2.9,1}$ (relative excess $> 2.268 \times 10^{-4}$).
+  \item At $2N = 200{,}000$ sites, the compressed ratio $\widetilde{R}_{100000}(\gamma) \le R_{100000}(\gamma)$ exceeds $W_{\gamma,1}$ at both endpoints $\gamma = 2.62$ and $\gamma = 2.9281$, and $\log(\widetilde{R}_{100000}(\gamma)/W_{\gamma,1})$ is strictly concave on $[2.62, 2.9281]$. Consequently,
+  \begin{equation}\label{eq:dichotomy-refuted}
+    L_{\gamma,1}^{\mathrm{disc}} \ge R_{100000}(\gamma) > \max\bigl(L_{\gamma,1}^{(1),\mathrm{disc}},\, W_{\gamma,1}\bigr)
+    \qquad \text{for every } \gamma \in [\gamma_{\mathrm{one}},\, 2.9281].
+  \end{equation}
+\end{enumerate}
+In particular, the discrete Lieb--Thirring binary dichotomy $L_{\gamma,1}^{\mathrm{disc}} = \max(L_{\gamma,1}^{(1),\mathrm{disc}}, W_{\gamma,1})$ is \emph{false} on the entire interval $[\gamma_{\mathrm{one}}, 2.9281]$.
+\end{theorem}
+
+\begin{openproblem}[Exact Weyl Threshold on $\Z$]
+\label{op:threshold}
+Theorems~\ref{thm:sharp-lt} and~\ref{thm:refutation} establish that the threshold $\gamma_*^{\mathrm{disc}}(1) := \inf\{\gamma_0 > 1/2 : L_{\gamma,1}^{\mathrm{disc}} = W_{\gamma,1} \text{ for all } \gamma \ge \gamma_0\}$ satisfies $2.9281 < \gamma_*^{\mathrm{disc}}(1) \le 3$. Determining whether $\gamma_*^{\mathrm{disc}}(1) = 3$ or $\gamma_*^{\mathrm{disc}}(1) < 3$ (and characterizing the maximizing potentials just below $\gamma_*^{\mathrm{disc}}(1)$) remains open; see Section~\ref{sec:refutation} for a local second-variation stability analysis at $\gamma = 3$ and an exploratory period-3 defect witness.
+\end{openproblem}
+
+\section{Exact Cubic Trace Remainder, Necessity, and Commutator SOS Identities}
+\label{sec:cubic}
+
+In this section we prove Theorem~\ref{thm:cubic-remainder}. Throughout, $\Fnorm{X}^2 := \Tr(X^* X)$ and $\ip{X}{Y} := \operatorname{Re}\Tr(X^* Y)$ denote the real Hilbert--Schmidt inner product on $\C^{n\times n}$.
+
+\subsection{Proof of the Simultaneous-Truncation Remainder Identity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-remainder}(a)]
+Set $E := -B$, so $E = Q\operatorname{diag}(e)Q^*$ with $e_j = -b_j$ and $A + B = A - E$. For $s \in \R$, recall $X_s = \min(A, sI)$, $Y_s = \min(E, sI)$, $Z_s = X_s - Y_s$, $P_s = \mathbf{1}_{(s,\infty)}(A)$, and $Q_s = \mathbf{1}_{(s,\infty)}(E)$, where scalar functions act via the spectral theorem. Define
+\[
+  R(s) := \sum_{i,j=1}^n W_{ij}\bigl(\min(a_i, s) - \min(e_j, s)\bigr)_+^3,
+  \qquad
+  L(s) := \Tr\bigl((Z_s)_+^3\bigr).
+\]
+Let $m := \min(\{a_i\} \cup \{e_j\})$ and $M := \max(\{a_i\} \cup \{e_j\})$. For $s \le m$, $X_s = Y_s = sI$, so $R(s) = L(s) = 0$. For $s \ge M$, $X_s = A$ and $Y_s = E$, so $R(s) = \sum_{i,j} W_{ij}(a_i + b_j)_+^3$ and $L(s) = \Tr(A+B)_+^3$.
+
+Let $\mathcal{E} := \{a_1,\dots,a_n, e_1,\dots,e_n\}$. Both $R$ and $L$ are continuous on $\R$ and constant outside $[m, M]$. Fix any $s \in \R \setminus \mathcal{E}$. For a scalar pair $(a, e)$, the function $s \mapsto (\min(a,s) - \min(e,s))_+^3$ is locally constant unless $e < s < a$, where it equals $(s - e)^3$ with derivative $3(s - e)^2$. Because $P_s = P\operatorname{diag}(\mathbf{1}_{a_i > s})P^*$ and $(sI - Y_s) = Q\operatorname{diag}((s - e_j)_+)Q^*$, we obtain
+\[
+  \frac{1}{3} R'(s)
+  = \sum_{i,j} W_{ij} \mathbf{1}_{a_i > s} (s - e_j)_+^2
+  = \Tr\bigl(P_s (sI - Y_s)^2\bigr).
+\]
+Crucially, $X_s P_s = s P_s$, so $Z_s P_s = (X_s - Y_s)P_s = (sI - Y_s)P_s$ and $P_s Z_s = P_s (sI - Y_s)$. Since $P_s^2 = P_s = P_s^*$ and $Z_s = Z_s^*$, cycling the trace gives
+\begin{equation}\label{eq:R-prime}
+  \frac{1}{3} R'(s)
+  = \Tr\bigl(P_s (sI - Y_s)(sI - Y_s) P_s\bigr)
+  = \Tr\bigl((Z_s P_s)^* (Z_s P_s)\bigr)
+  = \Tr\bigl(P_s Z_s^2\bigr).
+\end{equation}
+
+Next, we differentiate $L(s) = \Tr f(Z_s)$ for $f(t) = t_+^3$ at $s \notin \mathcal{E}$, paying careful attention to possible repeated eigenvalues of $Z_s$. On the open interval around $s$ disjoint from $\mathcal{E}$, $Z_{s+h} = Z_s + h T$ where $T := P_s - Q_s$ is constant. For any two Hermitian matrices $H$ and $H + \Delta$ with eigenvalues $\{h_\alpha\}$, $\{k_\beta\}$ and squared eigenvector overlaps $w_{\alpha\beta}$, Taylor's formula on a compact interval containing all eigenvalues of $H$ and $H+\Delta$ gives
+\begin{align*}
+  &\bigl|\Tr f(H+\Delta) - \Tr f(H) - \Tr(f'(H)\Delta)\bigr| \\
+  &\qquad = \Bigl|\sum_{\alpha,\beta} w_{\alpha\beta}\bigl(f(k_\beta) - f(h_\alpha) - f'(h_\alpha)(k_\beta - h_\alpha)\bigr)\Bigr| \\
+  &\qquad \le \frac{1}{2}\bigl(\sup |f''|\bigr) \sum_{\alpha,\beta} w_{\alpha\beta}(k_\beta - h_\alpha)^2
+   = \frac{1}{2}\bigl(\sup |f''|\bigr)\Fnorm{\Delta}^2,
+\end{align*}
+where the last equality uses $\sum_{\alpha,\beta} w_{\alpha\beta}(k_\beta - h_\alpha)^2 = \Tr((H+\Delta)^2 - 2H(H+\Delta) + H^2) = \Fnorm{\Delta}^2$. Since $f(t) = t_+^3$ is $C^2(\R)$ with $f'(t) = 3t_+^2$ and $f''(t) = 6t_+$ bounded on any compact spectral interval, taking $H = Z_s$ and $\Delta = h(P_s - Q_s)$ yields $\Tr f(Z_{s+h}) - \Tr f(Z_s) = 3h\Tr((P_s - Q_s)(Z_s)_+^2) + O(h^2)$, so
+\begin{equation}\label{eq:L-prime}
+  \frac{1}{3} L'(s) = \Tr\bigl((P_s - Q_s)(Z_s)_+^2\bigr)
+  = \Tr\bigl(P_s (Z_s)_+^2\bigr) - \Tr\bigl(Q_s (Z_s)_+^2\bigr).
+\end{equation}
+Subtracting \eqref{eq:L-prime} from \eqref{eq:R-prime} and using the orthogonal decomposition $Z_s^2 = (Z_s)_+^2 + (Z_s)_-^2$, we obtain for every $s \in \R \setminus \mathcal{E}$:
+\[
+  \frac{1}{3}\bigl(R'(s) - L'(s)\bigr)
+  = \Tr\bigl(P_s (Z_s)_-^2\bigr) + \Tr\bigl(Q_s (Z_s)_+^2\bigr)
+  = \Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2.
+\]
+Since $R - L$ is continuous on $\R$ and piecewise $C^1$ with finitely many breakpoints $\mathcal{E}$, integrating from $m$ to $M$ yields \eqref{eq:cubic-rem}.
+
+For the equality characterization, note that $s \mapsto \Fnorm{(Z_s)_- P_s}^2 + \Fnorm{(Z_s)_+ Q_s}^2$ is nonnegative and continuous on each open connected component of $\R \setminus \mathcal{E}$, so its integral vanishes if and only if $(Z_s)_- P_s = 0$ and $(Z_s)_+ Q_s = 0$ for every $s \notin \mathcal{E}$ (and hence for every $s \in \R$ by right/left continuity of $Z_s$ and the indicator projections). If $[A, B] = 0$, simultaneous diagonalization shows directly that $R(s) = L(s)$ for all $s$. Moreover, expanding $(A+B)^k$ and cycling the trace verifies $\sum_{i,j} W_{ij}(a_i+b_j)^k = \Tr(A+B)^k$ for $k \in \{0,1,2,3\}$; for $k=3$,
+\[
+  \Tr(A+B)^3 = \Tr(A^3) + 3\Tr(A^2 B) + 3\Tr(A B^2) + \Tr(B^3) = \sum_{i,j} W_{ij}(a_i + b_j)^3.
+\]
+Hence if $a_i + b_j \ge 0$ for all $(i,j)$ with $W_{ij} > 0$, then
+\[
+  \sum_{i,j} W_{ij}(a_i+b_j)_+^3 = \sum_{i,j} W_{ij}(a_i+b_j)^3 = \Tr(A+B)^3 \le \Tr(A+B)_+^3 \le \sum_{i,j} W_{ij}(a_i+b_j)_+^3,
+\]
+forcing both equality in \eqref{eq:cubic-rem} and $A+B \ge 0$. Similarly, if $a_i+b_j \le 0$ whenever $W_{ij}>0$, then $0 \le \Tr(A+B)_+^3 \le 0$ forces equality and $A+B \le 0$. Finally, since $|t|^3 = 2t_+^3 - t^3$ and the pure cubic moments agree, the absolute-cube gap is identically twice the positive-cube gap.
+\end{proof}
+
+\subsection{Necessity and Sufficiency of Convexity of \texorpdfstring{$f''$}{f''} and Sharpness of \texorpdfstring{$\gamma = 3$}{gamma = 3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-remainder}(b)]
+\emph{Sufficiency.} Suppose $f \in C^2(\R)$ has convex second derivative $f''$. Fix $A, B \in \C^{n\times n}$ Hermitian, and let $I = [\alpha, \beta]$ be a compact interval containing all eigenvalues of $A+B$ and all pair sums $a_i + b_j$. On $I$, approximate the convex function $f''$ uniformly by piecewise-linear convex interpolants $g_m(x) = c_{m,0} + c_{m,1} x + \sum_{\ell=1}^{r_m} \omega_{m,\ell} (x - t_{m,\ell})_+$ with $\omega_{m,\ell} \ge 0$. Integrating twice from $\alpha$ with matching initial data $f(\alpha), f'(\alpha)$ produces a sequence $f_m(x) = q_m(x) + \frac{1}{6}\sum_{\ell=1}^{r_m} \omega_{m,\ell}(x - t_{m,\ell})_+^3$ converging uniformly to $f$ on $I$, where $\deg q_m \le 3$. For each term $(x - t)_+^3$, applying \eqref{eq:cubic-rem} to $(A - tI, B)$ gives $\Tr(A+B-tI)_+^3 \le \sum_{i,j} W_{ij}(a_i+b_j-t)_+^3$; for $q_m$, the two sides coincide since moments $k=0,1,2,3$ agree. Passing to the limit $m \to \infty$ gives $\Tr f(A+B) \le \sum_{i,j} W_{ij} f(a_i+b_j)$. For $f(t) = t_+^\gamma$ with $\gamma \ge 3$, $f''(t) = \gamma(\gamma-1)t_+^{\gamma-2}$ is convex on $\R$, so the inequality holds for all $\gamma \ge 3$.
+
+\emph{Necessity.} Suppose $f \in C^2(\R)$ satisfies $\Tr f(A+B) \le \sum_{i,j} W_{ij} f(a_i+b_j)$ for all $2 \times 2$ real symmetric matrices $A, B$. Fix any $x_0 \in \R$ and $h > 0$, and consider the one-parameter family
+\[
+  A = \operatorname{diag}(x_0 + h,\, x_0),
+  \qquad
+  B(\theta) = U(\theta)\operatorname{diag}(0,\, -h)U(\theta)^*,
+  \qquad
+  U(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}.
+\]
+The pair sums are $s_1 := x_0+h$, $s_2 := x_0-h$, and $m_1 = m_2 := x_0$, with overlap matrix $W(\theta) = \bigl(\begin{smallmatrix}\cos^2\theta & \sin^2\theta \\ \sin^2\theta & \cos^2\theta\end{smallmatrix}\bigr)$, so
+\begin{align*}
+  R(\theta) - R(0)
+  &= \sin^2\theta\,\bigl(2f(x_0) - f(x_0+h) - f(x_0-h)\bigr) \\
+  &= \theta^2\bigl(2f(x_0) - f(x_0+h) - f(x_0-h)\bigr) + O(\theta^4).
+\end{align*}
+Meanwhile, expanding $A + B(\theta)$ to order $\theta^2$ gives
+\[
+  A + B(\theta)
+  = \begin{pmatrix} x_0 + h - h\theta^2 & -h\theta \\ -h\theta & x_0 - h + h\theta^2 \end{pmatrix} + O(\theta^3),
+\]
+whose eigenvalues satisfy $\lambda_1(\theta) = (x_0 + h) - \frac{h}{2}\theta^2 + O(\theta^4)$ and $\lambda_2(\theta) = (x_0 - h) + \frac{h}{2}\theta^2 + O(\theta^4)$ (directly from $\Tr(A+B(\theta)) = 2x_0$ and $\det(A+B(\theta)-x_0 I) = -h^2\cos^2\theta = -h^2 + h^2\theta^2 + O(\theta^4)$, giving $\lambda_{1,2} = x_0 \pm h\cos\theta$). Hence
+\[
+  L(\theta) - L(0) = -\frac{h}{2}\theta^2\bigl(f'(x_0+h) - f'(x_0-h)\bigr) + o(\theta^2).
+\]
+Therefore $R(\theta) - L(\theta) \ge 0$ for small $\theta > 0$ implies the second-variation inequality
+\begin{equation}\label{eq:C2-nec}
+  C_2(f; x_0, h)
+  := 2f(x_0) - f(x_0+h) - f(x_0-h) + \frac{h}{2}\bigl(f'(x_0+h) - f'(x_0-h)\bigr) \ge 0.
+\end{equation}
+Integrating by parts twice expresses \eqref{eq:C2-nec} cleanly in terms of $f''$:
+\begin{align}
+  C_2(f; x_0, h)
+  &= \frac{h}{2}\int_{-h}^h f''(x_0+t)\,dt - \int_{-h}^h (h - |t|) f''(x_0+t)\,dt \nonumber\\
+  &= \int_{-h}^h \Bigl(|t| - \frac{h}{2}\Bigr) f''(x_0 + t)\,dt \ge 0. \label{eq:C2-kernel}
+\end{align}
+Let $\varphi_\varepsilon \in C_c^\infty(\R)$ be a standard nonnegative mollifier ($\int \varphi_\varepsilon = 1$) and set $g_\varepsilon := f'' * \varphi_\varepsilon \in C^\infty(\R)$. Convolving \eqref{eq:C2-kernel} in $x_0$ against $\varphi_\varepsilon \ge 0$ yields $\int_{-h}^h (|t|-h/2) g_\varepsilon(x_0 + t)\,dt \ge 0$ for every $x_0 \in \R$ and $h > 0$. Expanding $g_\varepsilon(x_0 + t) = g_\varepsilon(x_0) + t g_\varepsilon'(x_0) + \frac{1}{2}t^2 g_\varepsilon''(x_0) + o(t^2)$ as $h \to 0^+$ gives
+\[
+  \int_{-h}^h \Bigl(|t| - \frac{h}{2}\Bigr)\frac{t^2}{2}\,dt \cdot g_\varepsilon''(x_0) + o(h^4)
+  = \frac{h^4}{12} g_\varepsilon''(x_0) + o(h^4) \ge 0,
+\]
+so $g_\varepsilon''(x_0) \ge 0$ everywhere. Thus $g_\varepsilon$ is convex for every $\varepsilon > 0$, and letting $\varepsilon \to 0^+$ shows that $f''$ is convex on $\R$.
+
+\emph{Sharpness for $t_+^\gamma$ across all $0 < \gamma < 3$.} We exhibit explicit $2 \times 2$ real symmetric counterexamples covering every $\gamma \in (0,3)$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item For every $0 < \gamma < 2$: take the Pauli matrices $A = \bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$ and $B = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$. Then $a = (1,-1)$, $b = (1,-1)$, $W_{ij} = 1/2$, so $\sum W_{ij}(a_i+b_j)_+^\gamma = \frac{1}{2}\cdot 2^\gamma = 2^{\gamma-1}$, whereas $A+B$ has eigenvalues $\pm\sqrt{2}$, giving $\Tr(A+B)_+^\gamma = 2^{\gamma/2} > 2^{\gamma-1}$.
+  \item For $\gamma = 2$: take $A = \operatorname{diag}(3,0)$ and $B = -\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$, which has $b = (0, -2)$ and $W_{ij} = 1/2$. The pair sums are $(3, 1, 0, -2)$, so $\sum W_{ij}(a_i+b_j)_+^2 = \frac{1}{2}(3^2 + 1^2) = 5$, whereas $A+B = \bigl(\begin{smallmatrix}2&-1\\-1&-1\end{smallmatrix}\bigr)$ has positive eigenvalue $\frac{1+\sqrt{13}}{2}$, giving $\Tr(A+B)_+^2 = \frac{7+\sqrt{13}}{2} > 5$ (since $(2\cdot 5 - 7)^2 = 9 < 13$).
+  \item For every $2 < \gamma < 3$: in \eqref{eq:C2-nec} choose $x_0 = 1, h = 1$ (so $x_0+h=2, x_0-h=0$). Then
+  \[
+    C_2(t_+^\gamma; 1, 1) = 2 - 2^\gamma + \frac{\gamma}{2}2^{\gamma-1} = 2 - \Bigl(1 - \frac{\gamma}{4}\Bigr)2^\gamma.
+  \]
+  Let $\psi(\gamma) := (1 - \gamma/4)2^\gamma$. Then $\psi(2) = \psi(3) = 2$, and on $[2,3]$ we have
+  \[
+    \psi''(\gamma) = 2^\gamma \ln 2\,\Bigl(\Bigl(1 - \frac{\gamma}{4}\Bigr)\ln 2 - \frac{1}{2}\Bigr)
+    \le 2^\gamma \ln 2\,\Bigl(\frac{\ln 2}{2} - \frac{1}{2}\Bigr) < 0.
+  \]
+  Hence $\psi$ is strictly concave on $[2,3]$, so $\psi(\gamma) > 2$ and $C_2(t_+^\gamma; 1, 1) < 0$ for every $\gamma \in (2, 3)$, yielding $R(\theta) < L(\theta)$ for all sufficiently small $\theta > 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Direct Commutator SOS Identities for \texorpdfstring{$\Delta_4, \Delta_6, \Delta_8$}{Delta\_4, Delta\_6, Delta\_8}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-remainder}(c)]
+Write $C = A+B$, $D = (A-B)/2$, and define the linear superoperators $JX := \frac{1}{2}(CX+XC)$, $KX := [D, X]$, and $SX := (J+K)X = AX + XB$ on $\C^{n\times n}$. With respect to the real Hilbert--Schmidt inner product $\ip{X}{Y} = \operatorname{Re}\Tr(X^* Y)$, both $J$ and $K$ are self-adjoint:
+\[
+  \ip{JX}{Y} = \ip{X}{JY}, \qquad \ip{KX}{Y} = \operatorname{Re}\Tr\bigl((DX - XD)^* Y\bigr) = \ip{X}{KY}.
+\]
+Furthermore, $J$ preserves both the Hermitian subspace $\mathcal{H}_n$ and the skew-Hermitian subspace $i\mathcal{H}_n$, whereas $K$ swaps them ($K(\mathcal{H}_n) \subseteq i\mathcal{H}_n$ and $K(i\mathcal{H}_n) \subseteq \mathcal{H}_n$), so $\mathcal{H}_n \perp i\mathcal{H}_n$ in $\ip{\cdot}{\cdot}$.
+
+Because $S(p_i q_j^*) = A p_i q_j^* + p_i q_j^* B = (a_i + b_j) p_i q_j^*$ on the orthonormal basis $\{p_i q_j^*\}_{i,j=1}^n$ of $\C^{n\times n}$ and $I = \sum_{i,j} (P^* Q)_{ij} p_i q_j^*$, Parseval's identity gives for every integer $m \ge 0$:
+\[
+  \sum_{i,j=1}^n W_{ij}(a_i+b_j)^{2m} = \Fnorm{S^m I}^2,
+  \qquad
+  \Tr(A+B)^{2m} = \Fnorm{C^m}^2.
+\]
+We compute $S^m I$ recursively from $S^0 I = I$ and $S I = C$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item $S^2 I = (J+K)C = C^2 + KC$, with $C^2 \in \mathcal{H}_n$ and $KC \in i\mathcal{H}_n$. By orthogonality, $\Delta_4 = \Fnorm{S^2 I}^2 - \Fnorm{C^2}^2 = \Fnorm{KC}^2$, proving \eqref{eq:delta4}.
+  \item $S^3 I = (J+K)(C^2 + KC) = C^3 + K^2 C + J(KC) + K(C^2)$. Note the derivation identity $K(C^2) = [D, C^2] = [D,C]C + C[D,C] = 2J(KC)$, so $J(KC) + K(C^2) = \frac{3}{2}K(C^2) \in i\mathcal{H}_n$ while $C^3 + K^2 C \in \mathcal{H}_n$. Orthogonality gives
+  \[
+    \Delta_6 = \Fnorm{C^3 + K^2 C}^2 + \tfrac{9}{4}\Fnorm{K(C^2)}^2 - \Fnorm{C^3}^2
+             = \Fnorm{K^2 C}^2 + \tfrac{9}{4}\Fnorm{K(C^2)}^2 + 2\ip{C^3}{K^2 C}.
+  \]
+  By self-adjointness of $K$, $2\ip{C^3}{K^2 C} = 2\ip{K(C^3)}{KC}$. In an eigenbasis of $C = \operatorname{diag}(c_1,\dots,c_n)$, the $(i,j)$ entry of $K(C^r)$ is $(c_j^r - c_i^r) D_{ij}$, so the scalar identity
+  \[
+    2(x^3 - y^3)(x - y) = \frac{3}{2}(x^2 - y^2)^2 + \frac{1}{2}(x - y)^4
+  \]
+  multiplied by $|D_{ij}|^2$ and summed over $i,j$ yields $2\ip{K(C^3)}{KC} = \frac{3}{2}\Fnorm{K(C^2)}^2 + \frac{1}{2}\Fnorm{[C, KC]}^2$. Substituting into $\Delta_6$ establishes \eqref{eq:delta6}.
+  \item For $m = 4$, write $M := K^2 C \in \mathcal{H}_n$ and $N := \frac{3}{2}K(C^2) \in i\mathcal{H}_n$, so $S^3 I = C^3 + M + N$ and
+  \[
+    S^4 I = \underbrace{\bigl(C^4 + JM + KN\bigr)}_{\in \mathcal{H}_n} + \underbrace{\bigl(K(C^3) + KM + JN\bigr)}_{\in i\mathcal{H}_n}.
+  \]
+  Orthogonality yields
+  \[
+    \Delta_8 = \Fnorm{JM + KN}^2 + \Fnorm{K(C^3) + KM + JN}^2 + 2\ip{C^4}{JM + KN}.
+  \]
+  Since $J(C^4) = C^5$ and $K, J$ are self-adjoint,
+  \begin{align*}
+    2\ip{C^4}{JM + KN}
+    &= 2\ip{C^5}{K^2 C} + 3\ip{K(C^4)}{K(C^2)} \\
+    &= 2\ip{K(C^5)}{KC} + 3\ip{K(C^4)}{K(C^2)}.
+  \end{align*}
+  In a $C$-eigenbasis, the two inner products equal $\sum_{i,j}|D_{ij}|^2 (c_j^5 - c_i^5)(c_j - c_i) \ge 0$ and $\sum_{i,j}|D_{ij}|^2 (c_j^4 - c_i^4)(c_j^2 - c_i^2) \ge 0$ by monotonicity of $x \mapsto x^5, x^4, x^2, x$ on matching signs, proving \eqref{eq:delta8}. \qedhere
+\end{itemize}
+\end{proof}
+
+Notice that the proof of \eqref{eq:delta4} and \eqref{eq:delta6} uses only cyclic trace ring axioms and the identity $2\Tr(C^3 K^2 C) = \dots$ without invoking eigenbases (we formalize \eqref{eq:delta4} and \eqref{eq:delta6} over an arbitrary abstract \texttt{CyclicTraceRing} in pure-\texttt{Init} Lean~4.36.0 in Section~\ref{sec:formal}).
+
+\section{Sharp All-Dimension Discrete Lieb--Thirring Constants for \texorpdfstring{$\gamma \ge 3$}{gamma >= 3}}
+\label{sec:sharp-lt}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp-lt}]
+\emph{Step 1: Infinite-volume upper bound.} Fix $d \ge 1$ and $\gamma \ge 3$. First let $V : \Z^d \to [0,\infty)$ have finite support $\operatorname{supp}(V) \subset \Lambda_L := \{-L,\dots,L\}^d$. For any integer $M > 2L+1$, let $\mathbb{T}_M^d := (\Z / M\Z)^d$ be the discrete torus of side $M$, let $H_0^{(M)}$ be the periodic nearest-neighbor Laplacian on $\ell^2(\mathbb{T}_M^d)$, and embed $V$ onto $\mathbb{T}_M^d$ by setting $V = 0$ outside $\Lambda_L$. The eigenvectors of $H_0^{(M)}$ are the plane waves $\phi_\xi(x) = M^{-d/2} e^{i \xi \cdot x}$ for $\xi \in \frac{2\pi}{M}\mathbb{T}_M^d$, with eigenvalues $S_d(\xi)$ and uniform overlap weights $W_{x,\xi} = |\phi_\xi(x)|^2 = M^{-d}$ against the site basis $\delta_x$ diagonalizing $V$. Applying Theorem~\ref{thm:cubic-remainder}(b) to the Hermitian matrices $A = V$ and $B = -H_0^{(M)}$ with $f(t) = t_+^\gamma$ ($\gamma \ge 3$, so $f''$ is convex) yields
+\[
+  \Tr\bigl((V - H_0^{(M)})_+^\gamma\bigr)
+  \le \sum_{x \in \Lambda_L} \frac{1}{M^d}\sum_{\xi \in \frac{2\pi}{M}\mathbb{T}_M^d} \bigl(V_x - S_d(\xi)\bigr)_+^\gamma.
+\]
+For any fixed finite Dirichlet box $\Lambda_R$ ($R \ge L$) embedded in $\mathbb{T}_M^d$ ($M > 2R+1$), the Dirichlet operator $V - H_{0,\Lambda_R}^{\mathrm{Dir}}$ is the orthogonal compression of $V - H_0^{(M)}$ to $\ell^2(\Lambda_R)$ (since the zero-extension of $u \in \ell^2(\Lambda_R)$ has $\ip{u}{H_0^{(M)} u} = \ip{u}{H_{0,\Lambda_R}^{\mathrm{Dir}} u}$). By the Rayleigh--Ritz min--max principle, every positive eigenvalue of $V - H_{0,\Lambda_R}^{\mathrm{Dir}}$ is bounded above by the corresponding positive eigenvalue of $V - H_0^{(M)}$, so
+\[
+  \Tr\bigl((V - H_{0,\Lambda_R}^{\mathrm{Dir}})_+^\gamma\bigr)
+  \le \Tr\bigl((V - H_0^{(M)})_+^\gamma\bigr)
+  \le \sum_{x \in \Lambda_L} \frac{1}{M^d}\sum_{\xi \in \frac{2\pi}{M}\mathbb{T}_M^d} \bigl(V_x - S_d(\xi)\bigr)_+^\gamma.
+\]
+Letting $M \to \infty$ at fixed $R$, the Riemann sum converges to $M_{\gamma,d}(V_x) = \E[(V_x - S_d)_+^\gamma]$ (by evenness of $\cos\theta_k$), giving $\Tr((V - H_{0,\Lambda_R}^{\mathrm{Dir}})_+^\gamma) \le \sum_{x\in\Z^d} M_{\gamma,d}(V_x)$. Since every finite-dimensional subspace of $\ell^2(\Z^d)$ is approximated in norm by finitely supported vectors, taking $R \to \infty$ and summing the leading $K$ positive eigenvalues of the compact perturbation $V - H_0$ (for each $K \ge 1$) yields $\Tr((V - H_0)_+^\gamma) \le \sum_{x\in\Z^d} M_{\gamma,d}(V_x)$ for all finitely supported $V \ge 0$.
+
+For general $V \in \ell^{\gamma+d/2}(\Z^d)$, $V_x \to 0$ as $|x| \to \infty$, so $V$ is a compact operator on $\ell^2(\Z^d)$ and the positive spectrum of $V - H_0$ consists of discrete eigenvalues of finite multiplicity accumulating at most at $0$. Let $V^{(n)} := V\mathbf{1}_{\Lambda_n}$. Then $0 \le V^{(n)} \uparrow V$ in operator norm, so each leading positive eigenvalue $\lambda_k(V^{(n)} - H_0) \uparrow \lambda_k(V - H_0)$ monotonically. Summing over $1 \le k \le K$, passing to $n \to \infty$, and then $K \to \infty$ proves \eqref{eq:sharp-lt}:
+\[
+  \Tr\bigl((V - H_0)_+^\gamma\bigr)
+  \le \sum_{x\in\Z^d} M_{\gamma,d}(V_x)
+  \le W_{\gamma,d} \sum_{x\in\Z^d} V_x^{\gamma+d/2}.
+\]
+
+\emph{Step 2: Matching sharpness lower bound.} Fix any $v > 0$, $\gamma > 0$, and integer $m \ge 1$, and set $V^{(m)} := v\,\mathbf{1}_{\{1,\dots,m\}^d}$. By min--max compression onto $\{1,\dots,m\}^d$, the eigenvalues of the Dirichlet Laplacian on $\{1,\dots,m\}^d$ are $\sum_{k=1}^d (2 - 2\cos(\pi j_k/(m+1)))$ ($1 \le j_k \le m$) via the sine eigenbasis $\prod_{k=1}^d \sin(\pi j_k x_k/(m+1))$. Hence
+\[
+  L_{\gamma,d}^{\mathrm{disc}}
+  \ge \frac{\Tr((V^{(m)} - H_0)_+^\gamma)}{m^d v^{\gamma+d/2}}
+  \ge \frac{1}{m^d v^{\gamma+d/2}} \sum_{j_1,\dots,j_d=1}^m \Bigl(v - \sum_{k=1}^d \Bigl(2 - 2\cos\frac{\pi j_k}{m+1}\Bigr)\Bigr)_+^\gamma
+  \xrightarrow{m \to \infty} \frac{M_{\gamma,d}(v)}{v^{\gamma+d/2}}.
+\]
+Taking the supremum over $v > 0$ gives $L_{\gamma,d}^{\mathrm{disc}} \ge W_{\gamma,d}$ for every $\gamma > 0$; combined with Step~1, $L_{\gamma,d}^{\mathrm{disc}} = W_{\gamma,d}$ for all $\gamma \ge 3$ and $d \ge 1$.
+
+\emph{Step 3: Non-asymptotic Bessel bound and exponential divergence as $\gamma \to \infty$.} Fix $d \ge 1$, $\gamma > 0$, and $v > 0$, and set $w := 2\gamma/v > 0$. Using the elementary inequality $(1 - t/\gamma)_+^\gamma \le e^{-t}$ for all $t \ge 0$ and the independence of $\theta_1,\dots,\theta_d \sim \mathrm{Unif}[0,\pi]$, we have
+\begin{align*}
+  (4\pi\gamma)^{d/2}\,\frac{M_{\gamma,d}(v)}{v^{\gamma+d/2}}
+  &= (2\pi w)^{d/2}\,\E\!\left[\Bigl(1 - \frac{w}{2\gamma} S_d\Bigr)_+^\gamma\right]
+   \le (2\pi w)^{d/2}\,\E\bigl[e^{-(w/2) S_d}\bigr] \\
+  &= \Bigl(\sqrt{2\pi w}\,\frac{1}{\pi}\int_0^\pi e^{-w(1-\cos\theta)}\,d\theta\Bigr)^d
+   = \Bigl(\sqrt{2\pi w}\,e^{-w} I_0(w)\Bigr)^d
+   \le \kappa_*^d.
+\end{align*}
+Taking the supremum over $v > 0$ yields the non-asymptotic inequality \eqref{eq:non-asymp-bessel}:
+\[
+  W_{\gamma,d} \le \left(\frac{\kappa_*}{\sqrt{4\pi\gamma}}\right)^d.
+\]
+For the matching asymptotic lower bound, let $u_* > 0$ be the unique maximizer of $g(u) := \sqrt{2\pi u}\,e^{-u} I_0(u)$ (where $g'(u) = 0 \iff 2u I_1(u) = (2u - 1)I_0(u)$, certified in Arb to $u_* = 0.789978421343567958\ldots$ and $\kappa_* = g(u_*) = 1.175163372073964564\ldots$; note $g(0^+) = 0$ and $g(u) \to 1$ as $u \to \infty$, while $g(u_*) > 1$). Choosing $v_\gamma := 2\gamma/u_*$, we have $(1 - \frac{u_*}{2\gamma} S_d)_+^\gamma \uparrow e^{-(u_*/2)S_d}$ pointwise monotonically as $\gamma \to \infty$. By the Monotone Convergence Theorem,
+\[
+  \liminf_{\gamma \to \infty}\,(4\pi\gamma)^{d/2} W_{\gamma,d}
+  \ge \lim_{\gamma \to \infty}\,(2\pi u_*)^{d/2}\,\E\!\left[\Bigl(1 - \frac{u_*}{2\gamma} S_d\Bigr)_+^\gamma\right]
+  = \kappa_*^d.
+\]
+Together with the upper bound \eqref{eq:non-asymp-bessel} and Stirling's asymptotic $L_{\gamma,d}^{\mathrm{cl}} = \frac{\Gamma(\gamma+1)}{(4\pi)^{d/2}\Gamma(\gamma+1+d/2)} \sim (4\pi\gamma)^{-d/2}$ as $\gamma \to \infty$, this proves \eqref{eq:asymp-kappa}.
+\end{proof}
+
+\section{Algebraic Constants in \texorpdfstring{$d=1,2,3$}{d=1,2,3} and Band-Edge Transition at \texorpdfstring{$d=4$}{d=4}}
+\label{sec:band-transition}
+
+We now prove Theorem~\ref{thm:band-transition}. Fix $\gamma = 3$, write $M_k(v) := M_{k,d}(v) = \E[(v-S_d)_+^k]$, $p := 3 + d/2$, and define the logarithmic-derivative numerator
+\begin{equation}\label{eq:D-def}
+  D_d(v) := v M_3'(v) - p M_3(v) = 3v M_2(v) - \Bigl(3 + \frac{d}{2}\Bigr) M_3(v),
+\end{equation}
+so that $\frac{d}{dv}\bigl(M_3(v)/v^p\bigr) = D_d(v)/v^{p+1}$ has the exact sign of $D_d(v)$.
+
+\subsection{Above-Band Moment Polynomial and Universal Sign Flip at \texorpdfstring{$d = 4$}{d = 4}}
+
+For $v \ge 4d$, we have $v - S_d \ge 0$ everywhere on $[0,\pi]^d$. Setting $x := v - 2d \ge 2d$ and $Y := \sum_{k=1}^d 2\cos\theta_k$, the random variable $Y$ is symmetric around $0$ with $\E[Y] = \E[Y^3] = 0$ and $\E[Y^2] = 4d\cdot \frac{1}{2} = 2d$. Hence
+\[
+  M_3(v) = \E\bigl[(x + Y)^3\bigr] = x^3 + 3x\E[Y^2] = x^3 + 6dx,
+  \qquad
+  M_3'(v) = 3x^2 + 6d.
+\]
+Substituting $v = x + 2d$ into \eqref{eq:D-def} gives
+\begin{align}
+  D_d(v) &= (x + 2d)(3x^2 + 6d) - \Bigl(3 + \frac{d}{2}\Bigr)(x^3 + 6dx) \nonumber\\
+         &= -\frac{d}{2}\bigl(x^3 - 12x^2 + (24 + 6d)x - 24d\bigr)
+          = -\frac{d}{2} P_d(x). \label{eq:D-Pd}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band-transition}(a)]
+Evaluating $P_d(x)$ at $x = 2d$ directly gives
+\[
+  P_d(2d) = 8d^3 - 48d^2 + (48d + 12d^2) - 24d = 4d(2d^2 - 9d + 6).
+\]
+For $d = 1, 2, 3$, $2d^2 - 9d + 6$ takes the values $-1, -4, -3 < 0$, so $P_d(2d) = -4, -32, -36 < 0$. Expanding $P_d(2d + y)$ in powers of $y \ge 0$ yields the exact identity
+\begin{equation}\label{eq:Pd-shift}
+  P_d(2d + y) = y^3 + 6(d - 2)y^2 + (12d^2 - 42d + 24)y + 4d(2d^2 - 9d + 6).
+\end{equation}
+For every integer $d \ge 4$: $d - 2 \ge 2 > 0$, $12d^2 - 42d + 24 = 6(2d-1)(d-3) + 6 \ge 48 > 0$, and $2d^2 - 9d + 6 = (2d-1)(d-4) + 2 \ge 2 > 0$. Thus every coefficient of \eqref{eq:Pd-shift} is strictly positive, so $P_d(x) > 0$ and $D_d(v) < 0$ for all $v \ge 4d$ and all $d \ge 4$. Consequently, $M_3(v)/v^p$ is strictly decreasing on $[4d, \infty)$, and its global maximizer $v_d$ must lie strictly inside $(0, 4d)$ (as $M_3(v)/v^p \to L_{3,d}^{\mathrm{cl}} > 0$ at $0^+$ and increases on $(0,4]$ by Lemma~\ref{lem:inband-small} below).
+\end{proof}
+
+\subsection{Global In-Band Monotonicity and Algebraic Exactness for \texorpdfstring{$d = 1, 2, 3$}{d = 1, 2, 3}}
+
+To ensure that $W_{3,d}$ has no spurious in-band local maximum on $(0, 4d)$ for $d \in \{1,2,3\}$ (and none on $(0, 15]$ for $d = 4$), we split the band into $(0, 4]$ and $[4, 4d]$.
+
+\begin{lemma}[{Strict monotonicity on $(0, 4]$ for all $d \ge 1$ and $\gamma > 0$}]
+\label{lem:inband-small}
+For every $d \ge 1$ and $\gamma > 0$, the function $v \mapsto M_{\gamma,d}(v)/v^{\gamma+d/2}$ is strictly increasing on $(0, 4]$ (and in particular $W_{\gamma,d} > L_{\gamma,d}^{\mathrm{cl}}$ strictly).
+\end{lemma}
+
+\begin{proof}
+For $0 < v \le 4$, the support of $(v - S_d)_+$ satisfies $4\sin^2(\theta_k/2) \le v \le 4$ for every $k=1,\dots,d$. Making the change of variables $y_k := \frac{2}{\sqrt{v}}\sin(\theta_k/2) \in [0, 1]$, we have $d\theta_k = \sqrt{v}\,(1 - v y_k^2/4)^{-1/2}\,dy_k$ and $v - S_d = v(1 - |y|^2)$. Therefore
+\begin{equation}\label{eq:small-v-integral}
+  \frac{M_{\gamma,d}(v)}{v^{\gamma+d/2}}
+  = \frac{1}{\pi^d} \int_{\substack{y \in [0,1]^d \\ |y| \le 1}} (1 - |y|^2)^\gamma \prod_{k=1}^d \Bigl(1 - \frac{v}{4} y_k^2\Bigr)^{-1/2}\,dy.
+\end{equation}
+For every $y \neq 0$ in the domain of integration, each factor $(1 - v y_k^2/4)^{-1/2}$ is strictly increasing in $v \in (0, 4]$. Hence \eqref{eq:small-v-integral} is strictly increasing on $(0, 4]$, and its limit as $v \to 0^+$ equals $\pi^{-d}\int_{[0,1]^d,\,|y|\le 1}(1-|y|^2)^\gamma\,dy = L_{\gamma,d}^{\mathrm{cl}}$.
+\end{proof}
+
+\begin{lemma}[Exact-$\Q$ Kronecker-packed in-band monotonicity for $d = 2, 3, 4$]
+\label{lem:inband-exact}
+For $d = 2$ on $[4, 8]$, $d = 3$ on $[4, 12]$, and $d = 4$ on $[4, 15]$, one has $D_d(v) > 0$ strictly.
+\end{lemma}
+
+\begin{proof}
+Fix integers $H = 1024$ and $N = 16384$, and partition $[0, \pi]$ into $N$ equal subintervals $I_r = [\frac{r\pi}{N}, \frac{(r+1)\pi}{N}]$ ($0 \le r < N$). Since $s(\theta) = 2 - 2\cos\theta$ is strictly increasing on $[0, \pi]$, on each bin $I_r$ we construct exact integer enclosures
+\[
+  \ell_r \le H s\Bigl(\frac{r\pi}{N}\Bigr) \le H s(\theta) \le H s\Bigl(\frac{(r+1)\pi}{N}\Bigr) \le u_r
+\]
+using Machin's rational $\pi$-enclosure and alternating Taylor truncations of $\cos\theta$ in pure integer arithmetic (with zero floating-point operations; verified independently in 320-bit Arb). Let $h_{\mathrm{lo}}(t) = \sum_{r=0}^{N-1} t^{\ell_r}$ and $h_{\mathrm{hi}}(t) = \sum_{r=0}^{N-1} t^{u_r}$ be the resulting degree-$4H$ nonnegative integer polynomials. Raising them to the $d$-th power via exact Kronecker bit-packed integer multiplication produces the exact lower and upper $d$-fold sum histograms $h_{\mathrm{lo}}(t)^d = \sum_{m=0}^{4dH} L_m t^m$ and $h_{\mathrm{hi}}(t)^d = \sum_{m=0}^{4dH} U_m t^m$, which stochastically bracket $H S_d$ from below and above across all $N^d$ product bins.
+
+For any $v \in [j/H, (j+1)/H]$ ($j \in \Z$, $4H \le j < j_{\max}$), monotonicity of $M_2$ and $M_3$ gives
+\[
+  M_2(v) \ge M_2(j/H) \ge \frac{1}{N^d H^2} \sum_{m=0}^{j} U_m (j - m)^2 =: \frac{A_j}{N^d H^2},
+\]
+\[
+  M_3(v) \le M_3((j+1)/H) \le \frac{1}{N^d H^3} \sum_{m=0}^{j+1} L_m (j + 1 - m)^3 =: \frac{B_{j+1}}{N^d H^3},
+\]
+and hence the rigorous integer inequality
+\begin{equation}\label{eq:kronecker-margin}
+  2 N^d H^3 D_d(v) \ge 6j A_j - (6 + d) B_{j+1}.
+\end{equation}
+Our AST-pure zero-float verifier \texttt{python/verify\_zero\_float.py} checks the strict integer inequality $6j A_j > (6 + d) B_{j+1}$ for every integer $j$ in $[4096, 8191]$ ($d=2$), $[4096, 12287]$ ($d=3$), and $[4096, 15359]$ ($d=4$), achieving minimum relative margins $(6j A_j - (6+d)B_{j+1})/(6j A_j)$ strictly exceeding $0.0362$ ($d=2$), $0.0341$ ($d=3$), and $0.00217$ ($d=4$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band-transition}(b)]
+For $d \in \{1, 2, 3\}$, Lemmas~\ref{lem:inband-small} and~\ref{lem:inband-exact} establish that $M_3(v)/v^{3+d/2}$ is strictly increasing throughout $(0, 4d]$. On $[4d, \infty)$, \eqref{eq:D-Pd} gives $D_d(v) = -\frac{d}{2}P_d(x)$ with $x = v - 2d \ge 2d$, where $P_d(2d) < 0$ and $P_d(+\infty) = +\infty$. Moreover, $P_d'(x) = 3(x-4)^2 + 6d - 24$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item For $d=3$: $P_3''(x) = 6(x-4) > 0$ on $[6,\infty)$ and $P_3'(6) = 6 > 0$, so $P_3$ is strictly increasing on $[6,\infty)$.
+  \item For $d=2$: $P_2'(x) = 3(x-4)^2 - 12$ vanishes at $x = 6$, so $P_2$ decreases on $[4,6]$ (staying negative since $P_2(4) = -32$) and increases strictly on $[6,\infty)$.
+  \item For $d=1$: $P_1'(x) = 3(x-4)^2 - 18$ vanishes at $x = 4+\sqrt{6} \approx 6.45$, so $P_1$ decreases on $[2, 4+\sqrt{6}]$ (staying negative since $P_1(2) = -4$) and increases strictly on $[4+\sqrt{6}, \infty)$.
+\end{itemize}
+In all three cases, $P_d$ has a unique root $x_d \in (2d, \infty)$, with $D_d(v) > 0$ on $(0, x_d + 2d)$ and $D_d(v) < 0$ on $(x_d + 2d, \infty)$. Thus $v_d = x_d + 2d$ is the unique global maximizer on $(0,\infty)$, yielding \eqref{eq:W3-alg}.
+\end{proof}
+
+\subsection{Dimension \texorpdfstring{$d = 4$}{d = 4}: Exact In-Band Simplex Series and Uniqueness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band-transition}(c)]
+For $d = 4$, $P_4(x) = x^3 - 12x^2 + 48x - 96 = (x - 4)^3 - 32$, which is positive on $[8, \infty)$ (its unique real root is $4 + \sqrt[3]{32} \approx 7.1748 < 8$). Thus $M_{3,4}(v)/v^5$ decreases strictly on $[16,\infty)$, where its maximum at $v = 16$ ($x = 8$) equals $(8^3 + 24\cdot 8)/16^5 = 704 / 2^{20} = 11 / 16384$.
+
+By Lemmas~\ref{lem:inband-small} and~\ref{lem:inband-exact}, $D_4(v) > 0$ throughout $(0, 15]$. On $[15, 16]$, set $w := 16 - v \in [0, 1]$ and $x := v - 8 = 8 - w$. Using the identity $t_+^3 = t^3 + (-t)_+^3$ and the distributional symmetry $16 - S_4 \stackrel{d}{=} S_4$ (from $\theta_k \mapsto \pi - \theta_k$), we obtain
+\[
+  M_{3,4}(v) = \E\bigl[(v - S_4)^3\bigr] + \E\bigl[(S_4 - v)_+^3\bigr]
+  = x^3 + 24x + \E\bigl[(w - S_4)_+^3\bigr]
+  = x^3 + 24x + M_{3,4}(w).
+\]
+Differentiating with respect to $v$ (noting $dw/dv = -1$) gives $M_{2,4}(v) = x^2 + 8 - M_{2,4}(w)$, and substituting into \eqref{eq:D-def} yields
+\begin{equation}\label{eq:D4-inband}
+  D_4(v) = -2 P_4(x) - 3v M_{2,4}(w) - 5 M_{3,4}(w).
+\end{equation}
+Differentiating \eqref{eq:D4-inband} again on $[15, 16]$ (using $M_k'(w) = k M_{k-1}(w)$):
+\[
+  D_4'(v) = -6(x - 4)^2 + 6v M_{1,4}(w) + 12 M_{2,4}(w).
+\]
+For $w \in [0, 1]$, the event $\{S_4 \le w\}$ implies $2 - 2\cos\theta_k \le 1$ (i.e.\ $\theta_k \le \pi/3$) for every $k = 1,\dots,4$, so $\Pr(S_4 \le w) \le (1/3)^4 = 1/81$. Since $0 \le (w - S_4)_+ \le 1$, we have $M_{1,4}(w), M_{2,4}(w) \le 1/81$, and $x = v - 8 \ge 7$, giving
+\[
+  D_4'(v) \le -6 \cdot 3^2 + (6\cdot 16 + 12)\cdot \frac{1}{81} = -54 + \frac{4}{3} < 0.
+\]
+Thus $D_4$ is strictly decreasing on $[15, 16]$, with $D_4(15) > 0$ (Lemma~\ref{lem:inband-exact}) and $D_4(16) = -2P_4(8) = -64 < 0$, establishing a unique global maximizer $v_4 \in (15, 16)$.
+
+To derive the exact series \eqref{eq:W3-d4} for $T(w) := M_{3,4}(w)$ on $w \in (0, 4)$, let $s_i = 2 - 2\cos\theta_i \in (0, 4)$ have density
+\[
+  \rho(s) = \frac{1}{\pi\sqrt{s(4-s)}} = \frac{1}{2\pi\sqrt{s}}\sum_{k=0}^\infty \frac{(1/2)_k}{k!}\Bigl(\frac{s}{4}\Bigr)^k,
+\]
+converging uniformly on $[0, w]$. Integrating $(w - s_1 - \cdots - s_4)^3 \prod_{i=1}^4 \rho(s_i)$ termwise over the 4-simplex $\{s_i > 0 : \sum_{i=1}^4 s_i \le w\}$ using the Dirichlet beta integral
+\[
+  \int_{\substack{s_i > 0 \\ \sum s_i \le w}} \Bigl(w - \sum_{i=1}^4 s_i\Bigr)^3 \prod_{i=1}^4 s_i^{k_i - 1/2}\,ds
+  = w^{5 + n} \frac{\Gamma(4)\prod_{i=1}^4 \Gamma(k_i + 1/2)}{\Gamma(6 + n)}
+  \qquad (n = k_1 + k_2 + k_3 + k_4)
+\]
+and $\Gamma(k_i + 1/2) = \sqrt{\pi}(1/2)_{k_i}$, $\Gamma(4) = 6$, $\Gamma(6+n) = 120(6)_n$, $(2\pi)^4 / \pi^2 = 16\pi^2$, we obtain
+\begin{align*}
+  T(w) &= \frac{6}{16\pi^2 \cdot 120} w^5 \sum_{n=0}^\infty c_n \Bigl(\frac{w}{4}\Bigr)^n
+        = \frac{w^5}{320\pi^2} \sum_{n=0}^\infty c_n \Bigl(\frac{w}{4}\Bigr)^n, \\
+  c_n  &= \frac{1}{(6)_n}\sum_{k_1+\cdots+k_4=n} \prod_{i=1}^4 \frac{(1/2)_{k_i}^2}{k_i!}.
+\end{align*}
+Because $(1/2)_k / k! \le 1$ and $(1/2)_k \le k!$ for all $k \ge 0$, every summand satisfies $\prod_{i=1}^4 (1/2)_{k_i}^2/k_i! \le \prod_{i=1}^4 k_i! \le n!$, and there are $\binom{n+3}{3}$ compositions of $n$ into 4 nonnegative integers, so
+\[
+  0 < c_n \le \frac{\binom{n+3}{3}\,n!}{(6)_n} = \frac{(n+3)!\,n!}{6\cdot n!\cdot (n+5)!/120} = \frac{20}{(n+4)(n+5)} \le 1.
+\]
+Hence for $w \in [0, 1]$, truncating at $N_0 = 120$ bounds both the remainder of $T(w)$ and the remainder of $w T'(w) = 3w M_{2,4}(w)$ by $\frac{1}{320\pi^2}\sum_{n > 120}(5+n)4^{-n} < 200 \cdot 2^{-240}$. Certified 320-bit Arb bisection in \texttt{python/certify\_arb.py} gives the enclosures in Table~\ref{tab:W3-values}; note that dropping $T(16-v)$ yields a spurious maximum at $v_{\mathrm{sp}} = 12 + \sqrt[3]{32}$ with quotient $\approx 0.000672998187066 < 0.000672998343152 < W_{3,4}$, ruled out strictly by $T(4 - \sqrt[3]{32}) > 0$.
+\end{proof}
+
+\section{Exact 1D Crossovers, Discrete Gagliardo--Nirenberg Duality, and Breakdown of \texorpdfstring{$\gamma_c = 3/2$}{gamma\_c = 3/2}}
+\label{sec:crossovers}
+
+Throughout this section we set $d = 1$, $\gamma > 1/2$, $p := \gamma + 1/2$, $b := \gamma - 1/2 > 0$, $s := 1 + 1/b$, $q := 2s = \frac{2\gamma+1}{\gamma-1/2}$, and $W(\gamma) := W_{\gamma,1}$.
+
+\subsection{Hypergeometric Structure and Tilted-Expectation Monotonicity of \texorpdfstring{$W(\gamma)$}{W(gamma)}}
+
+\begin{lemma}[Uniqueness and tilted-expectation monotonicity of $W(\gamma)$]
+\label{lem:weyl-1d}
+For every $\gamma > 1/2$, the supremum defining $W(\gamma)$ is uniquely attained at $v_\gamma = 4/z_\gamma > 4$, where $z_\gamma \in (0,1)$ is the unique root of
+\begin{equation}\label{eq:zg-eq}
+  H_\gamma(z) - \gamma z\,{}_2F_1(1-\gamma, 3/2; 2; z) = 0,
+  \qquad
+  H_\gamma(z) := \E\bigl[(1 - zX)^\gamma\bigr] = {}_2F_1(-\gamma, 1/2; 1; z),
+\end{equation}
+with $X := \sin^2(\theta/2)$ ($\theta \sim \mathrm{Unif}[0,\pi]$). Moreover, $W(\gamma) = F_\gamma(z_\gamma) := \frac{1}{2}\sqrt{z_\gamma}\,H_\gamma(z_\gamma)$ is smooth on $(1/2,\infty)$ and satisfies
+\begin{equation}\label{eq:logW-deriv}
+  \frac{d}{d\gamma}\log W(\gamma) > \log\frac{\gamma}{p},
+\end{equation}
+so $W(\gamma)/C_\gamma$ is strictly increasing on $(1/2,\infty)$, where $C_\gamma := \gamma^\gamma / (\sqrt{2}\,p^p)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:inband-small}, $M_{\gamma,1}(v)/v^p$ is strictly increasing on $(0, 4]$. For $v \ge 4$, substitute $z := 4/v \in (0, 1]$ so that $M_{\gamma,1}(v)/v^p = \frac{1}{2}\sqrt{z}\,\E[(1 - zX)^\gamma] = F_\gamma(z)$. Expanding $(1 - zX)^\gamma$ by the binomial series and using $\E[X^k] = (1/2)_k / k!$ yields $H_\gamma(z) = {}_2F_1(-\gamma, 1/2; 1; z)$ and $H_\gamma'(z) = -\frac{\gamma}{2}{}_2F_1(1-\gamma, 3/2; 2; z)$. Differentiating $F_\gamma(z) = \frac{1}{2}\sqrt{z}\,H_\gamma(z)$ gives
+\[
+  F_\gamma'(z) = \frac{1}{4\sqrt{z}}\bigl(H_\gamma(z) + 2z H_\gamma'(z)\bigr)
+  = \frac{1}{4\sqrt{z}}\bigl(H_\gamma(z) - \gamma z\,{}_2F_1(1-\gamma, 3/2; 2; z)\bigr).
+\]
+Near $z = 0^+$, $F_\gamma'(z) \sim \frac{1}{4\sqrt{z}} > 0$. At $z = 1$, since $X = \sin^2(\theta/2)$ has density $\frac{1}{\pi\sqrt{x(1-x)}}$ on $(0,1)$, beta-integral evaluation gives
+\[
+  \E\bigl[X(1-X)^{\gamma-1}\bigr] = \frac{1}{\pi}\mathrm{B}\Bigl(\frac{3}{2},\, \gamma - \frac{1}{2}\Bigr),
+  \qquad
+  \E\bigl[(1-X)^\gamma\bigr] = \frac{1}{\pi}\mathrm{B}\Bigl(\frac{1}{2},\, \gamma + \frac{1}{2}\Bigr),
+\]
+whose exact ratio is
+\[
+  \frac{\E[X(1-X)^{\gamma-1}]}{\E[(1-X)^\gamma]}
+  = \frac{\Gamma(3/2)\Gamma(\gamma-1/2)}{\Gamma(1/2)\Gamma(\gamma+1/2)}
+  = \frac{1}{2\gamma - 1}.
+\]
+Hence at $z = 1$,
+\[
+  H_\gamma(1) + 2 H_\gamma'(1) = H_\gamma(1)\Bigl(1 - \frac{2\gamma}{2\gamma - 1}\Bigr) = -\frac{H_\gamma(1)}{2\gamma - 1} < 0
+\]
+for every $\gamma > 1/2$.
+
+Moreover, matching consecutive Taylor coefficients verifies the hypergeometric ODE
+\[
+  z(1-z) H_\gamma''(z) + \Bigl(1 - \Bigl(\frac{3}{2} - \gamma\Bigr)z\Bigr) H_\gamma'(z) + \frac{\gamma}{2} H_\gamma(z) = 0.
+\]
+At any critical point $z \in (0,1)$ of $F_\gamma$, we have $H_\gamma'(z) = -\frac{1}{2z} H_\gamma(z)$, which substituted into the ODE yields
+\[
+  \frac{F_\gamma''(z)}{F_\gamma(z)}
+  = \frac{H_\gamma''(z)}{H_\gamma(z)} + \frac{H_\gamma'(z)}{z H_\gamma(z)} - \frac{1}{4z^2}
+  = -\frac{1}{4z^2(1-z)} < 0.
+\]
+Every critical point of $F_\gamma$ in $(0,1)$ is therefore a strict local maximum, so $z_\gamma \in (0,1)$ is unique and nondegenerate.
+
+Finally, tilt the distribution of $X$ by the positive weight $(1 - z_\gamma X)^\gamma / H_\gamma(z_\gamma)$ and denote the tilted expectation by $\E_*$. Put $Y := \frac{z_\gamma X}{1 - z_\gamma X} \ge 0$ (non-constant since $z_\gamma > 0$). The stationarity equation $H_\gamma(z_\gamma) = 2\gamma \E[z_\gamma X (1 - z_\gamma X)^{\gamma-1}]$ is precisely $\E_*[Y] = \frac{1}{2\gamma}$. By the envelope theorem at the nondegenerate maximizer $z_\gamma$,
+\begin{align*}
+  \frac{d}{d\gamma}\log W(\gamma)
+  &= \frac{\partial}{\partial\gamma}\log F_\gamma(z_\gamma)
+   = \E_*\bigl[\log(1 - z_\gamma X)\bigr] \\
+  &= -\E_*\bigl[\log(1 + Y)\bigr]
+   > -\log\bigl(1 + \E_*[Y]\bigr)
+   = \log\frac{\gamma}{\gamma + 1/2},
+\end{align*}
+by strict Jensen's inequality applied to the strictly concave function $y \mapsto \log(1+y)$. Since $\frac{d}{d\gamma}\log C_\gamma = \log\frac{\gamma}{p}$, $W(\gamma)/C_\gamma$ is strictly increasing on $(1/2,\infty)$.
+\end{proof}
+
+\subsection{Single-Site and Unrestricted Single-Bound-State Crossings}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossovers}(a)]
+For a single-site potential $V = v\,\delta_0$ ($v > 0$), the operator $V - H_0$ has at most one positive eigenvalue (the subspace $\{u : u_0 = 0\}$ has codimension $1$ and satisfies $\ip{u}{(V - H_0)u} = -\ip{u}{H_0 u} \le 0$). Solving $(V - H_0)u = E u$ with $u_j = r^{|j|}$ ($0 < r < 1$) gives $E = r + r^{-1} - 2$ from $j \neq 0$ and $v = r^{-1} - r$ from $j = 0$, hence $E = \sqrt{4 + v^2} - 2$. Maximizing $E^\gamma / v^p$ over $v > 0$ yields the unique stationary point $\sqrt{4 + v^2} = 4\gamma$, giving
+\[
+  S_{\mathrm{site}}(\gamma) = \frac{(4\gamma - 2)^\gamma}{(16\gamma^2 - 4)^{p/2}}.
+\]
+A direct calculation gives
+\[
+  \frac{d}{d\gamma}\log S_{\mathrm{site}}(\gamma)
+  = \frac{1}{2}\log\frac{2\gamma - 1}{2\gamma + 1}
+  < \log\frac{\gamma}{\gamma + 1/2}
+  < \frac{d}{d\gamma}\log W(\gamma),
+\]
+where the first inequality holds because $\frac{2\gamma-1}{2\gamma+1} < \frac{\gamma^2}{(\gamma+1/2)^2} \iff 4\gamma^2 - 1 < 4\gamma^2$. Hence $W(\gamma)/S_{\mathrm{site}}(\gamma)$ is strictly increasing and has at most one crossing. Nested 320-bit Arb bisection in \texttt{python/certify\_arb.py} certifies opposite signs at the endpoints of $[5/2, 3]$ and encloses $\gamma_{\mathrm{site}} = 2.62337184658652890017451036406198523376480765911118\ldots$ (at common value $W(\gamma_{\mathrm{site}}) \approx 0.1878114679579$ and depth $v \approx 10.00350174718$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossovers}(b)]
+\emph{Step 1: Legendre duality with discrete Gagliardo--Nirenberg.} For any $V \ge 0$ in $\ell^p(\Z)$ and unit vector $u \in \ell^2(\Z)$ with kinetic energy $T(u) := \ip{u}{H_0 u} = \sum_{j\in\Z} |u_{j+1}-u_j|^2$, H\"older's inequality with exponents $(p, p/(p-1)) = (p, s)$ gives
+\[
+  y := \sum_{j\in\Z} V_j |u_j|^2 \le \Bigl(\sum_{j\in\Z} V_j^p\Bigr)^{1/p} \Bigl(\sum_{j\in\Z} |u_j|^{2s}\Bigr)^{1/s},
+\]
+with equality when $V_j$ is proportional to $|u_j|^{2/b}$ (note $1/s = b/p$). Optimizing the scalar ratio $(y - T)_+^\gamma / y^p$ over $y > T$ gives the unique maximum $C_\gamma / \sqrt{T}$ at $y = 2p T$. Therefore, taking the supremum over all $V \ge 0$ and all unit vectors $u$ (replacing $u_j$ by $|u_j|$ never increases $T(u)$, so we may assume $u \ge 0$ and $0 < T(u) \le 2$) gives
+\[
+  L_{\gamma,1}^{(1),\mathrm{disc}} = C_\gamma K_b,
+  \qquad
+  K_b := \sup_{\norm{u}_2 = 1} \frac{\bigl(\sum_{j\in\Z} |u_j|^{2s}\bigr)^b}{\sqrt{T(u)}}.
+\]
+Writing $\bigl(\sum |u_j|^{2s}\bigr)^b = \bigl(\sum u_j^2 \cdot (u_j^2)^{1/b}\bigr)^b$, the numerator is the $(1/b)$-power mean of $\{u_j^2\}$ with probability weights $\{u_j^2\}$, which is weakly decreasing in $b$. Moreover, for each fixed unit $u$, $b \mapsto b\log\sum u_j^2 e^{(\log u_j^2)/b} - \frac{1}{2}\log T(u)$ is convex in $b$ by H\"older's inequality. Since $K_b \le 1$ (proved in Step~2), $\log K_b$ is a finite convex function on $(0,\infty)$, hence continuous and weakly decreasing. Combined with strict monotonicity of $W(\gamma)/C_\gamma$ from Lemma~\ref{lem:weyl-1d}, $W(\gamma)/L_{\gamma,1}^{(1),\mathrm{disc}} = (W(\gamma)/C_\gamma)/K_b$ is continuous and strictly increasing on $(1/2,\infty)$, so the crossing $\gamma_{\mathrm{one}}$ is unique.
+
+\emph{Step 2: Peak, two-site, and localization bounds on $[2.825, 2.827]$.} On $\gamma \in [2.825, 2.827]$ ($b \in [2.325, 2.327]$), certified Arb evaluation gives $W(\gamma)/C_\gamma > 0.743$ at both endpoints (and hence throughout the interval), so we need only consider unit vectors $u \ge 0$ whose quotient $Q_b(u) := (\sum u_j^{2s})^b/\sqrt{T}$ exceeds $0.743$.
+
+For any $\lambda > 0$, the Green's kernel of $(H_0 + \lambda)^{-1}$ on $\Z$ is $G_\lambda(i,j) = r^{|i-j|}/(r^{-1} - r)$ where $r \in (0,1)$ solves $r + r^{-1} = 2 + \lambda$. For any finite set $S \subset \Z$, Cauchy--Schwarz in the $(H_0+\lambda)$ inner product gives
+\[
+  \sum_{j\in S} u_j^2 \le (T + \lambda)\,\norm{G_\lambda|_{S\times S}}_{\mathrm{op}}.
+\]
+For $S = \{i\}$ ($|S|=1$), optimizing over $\lambda > 0$ at $\lambda = 2T/(2-T)$ (limiting as $T \to 2$) yields the sharp peak bound $m := \max_j u_j^2 \le \sqrt{T - T^2/4}$ (in particular $\sum u_j^{2s} \le m^{1/b}$ gives $K_b \le (T - T^2/4)^{1/2}/\sqrt{T} \le 1$). For $S = \{i, j\}$ ($i \neq j$), $\norm{G_\lambda|_{S\times S}}_{\mathrm{op}} \le (1 + r)/(r^{-1} - r) = r/(1 - r)$, and setting $r = 1 - \sqrt{T}$ for $T < 1$ yields
+\begin{equation}\label{eq:peak-pair}
+  m \le \sqrt{T - T^2/4},
+  \qquad
+  \max_{i \neq j}(u_i^2 + u_j^2) \le \begin{cases} 2\sqrt{T} - T, & T \le 1, \\ 1, & T \ge 1. \end{cases}
+\end{equation}
+
+\emph{Excluding $T \le 1/4$:} By monotonicity of $Q_b$ in $b$, set $b = 2.325$. Let $f : \R \to [0,\infty)$ be the piecewise-linear interpolation of $u$ on unit intervals $[j, j+1]$. Then $\int_{\R} f^2 = 1 - T/6$, $\int_{\R} |f'|^2 = T$, and $\max f = \sqrt{m}$. Integrating on both sides of a global maximizer gives
+\[
+  \int_{\R} |f'|\,f\sqrt{1 - (f/\sqrt{m})^{2/b}}
+  \ge 2\int_0^{\sqrt{m}} t\sqrt{1 - (t/\sqrt{m})^{2/b}}\,dt
+  = m b\,\mathrm{B}(b, 3/2).
+\]
+Since $b\mathrm{B}(b, 3/2) = b\int_0^1 y^{b-1}\sqrt{1-y}\,dy = \int_0^1 \sqrt{1 - \tau^{1/b}}\,d\tau$ decreases with $b$ and equals $5\pi/32$ at $b = 5/2$ with $(5\pi/32)^2 > 0.24$, Cauchy--Schwarz gives $0.24 m^2 < T\bigl(1 - T/6 - m^{-1/b}\int_{\R} f^q\bigr)$, hence $\int_{\R} f^q \le m^{1/b}(1 - T/6 - 0.24 m^2/T)$. On each unit interval $[j, j+1]$, the trapezoidal-rule error for $f^q$ satisfies $\frac{1}{2}(u_j^q + u_{j+1}^q) - \int_j^{j+1} f^q \le \frac{q(q-1)}{12} m^{1/b}(u_{j+1} - u_j)^2$. Summing over $j \in \Z$, dividing by $T^{1/(2b)}$, and setting $z := m/\sqrt{T} \le 1$ (with $T \le 1/4$) gives
+\[
+  Q_b(u)^{1/b} = \frac{\sum u_j^q}{T^{1/(2b)}}
+  \le z^{1/b}(1 - 0.24 z^2) + \frac{q(q-1) - 2}{48}.
+\]
+The first term peaks at $z = [0.24(2b+1)]^{-1/2}$, and 320-bit Arb verifies the resulting upper bound raised to $b = 2.325$ is strictly below $0.743$.
+
+\emph{Excluding $1/4 \le T \le 1.3$ and $m \le 0.9$:} Subdivide $[1/4, 1.3]$ into subintervals $[\ell, h]$ of width $10^{-4}$. At the right endpoint $h$, let $a$ and $c$ be the peak and pair upper bounds from \eqref{eq:peak-pair}. Whenever $a \ge c - a \ge 1 - c$, the sorted weights $\{u_j^2\}$ are majorized by $(a, c-a, 1-c, 0, \dots)$, so by convexity of $t \mapsto t^s$, $\sum u_j^{2s} \le a^s + (c-a)^s + (1-c)^s$. Dividing the $b$-th power by $\sqrt{\ell}$ yields an upper bound strictly below $0.741069 < 0.743$ across all 10{,}500 subintervals. Likewise, if $T > 1.3$ and $m \le 0.9$, majorization by $(0.9, 0.1, 0, \dots)$ gives $(0.9^s + 0.1^s)^b / \sqrt{1.3} < 0.743$. Thus every vector with $Q_b(u) > 0.743$ satisfies $T(u) > 1.3$ and $m > 0.9$.
+
+\emph{Step 3: Attainment, exponential tail decay, and finite-window interval enclosure.} For any $\gamma \in [2.825, 2.827]$ with $K_b > 0.743$, let $\{u^{(k)}\}$ be a maximizing sequence translated so that $(u^{(k)}_0)^2 = \max_j (u^{(k)}_j)^2 > 0.9$, and pass to a subsequence converging weakly in $\ell^2(\Z)$ to a nonzero limit $u$ with convergent kinetic energies $T(u^{(k)}) \to T_\infty$. Write $r^{(k)} := u^{(k)} - u \rightharpoonup 0$. By weak convergence and boundedness of $H_0$, $1 = \norm{u}_2^2 + \norm{r^{(k)}}_2^2 + o(1)$, $T_\infty = T(u) + T(r^{(k)}) + o(1)$, and by Br\'ezis--Lieb splitting $\sum |u^{(k)}_j|^q = \sum |u_j|^q + \sum |r^{(k)}_j|^q + o(1)$. Let $M := \norm{u}_2^2 \in (0.9, 1]$. By homogeneity of $K_b$, $\sum |u_j|^q \le K_b^{1/b} M^{\gamma/b} T(u)^{1/(2b)}$ and $\sum |r^{(k)}_j|^q \le K_b^{1/b} (1-M)^{\gamma/b} T(r^{(k)})^{1/(2b)} + o(1)$. Bounding $T(u), T(r^{(k)}) \le T_\infty$ gives $1 \le M^{\gamma/b} + (1-M)^{\gamma/b}$, which since $\gamma/b > 1$ forces $M = 1$. Hence $u^{(k)} \to u$ strongly in $\ell^2(\Z)$ and $u$ attains $K_b$.
+
+At any maximizer $u \ge 0$ with $u_0^2 = m > 0.9$, Euler--Lagrange stationarity for the homogeneous quotient $Q_b$ gives
+\[
+  (H_0 + 2\gamma T) u = \frac{2p T}{\sum u_j^{2s}} u^{2s-1}.
+\]
+Setting $x_j := u_j / u_0$ ($x_0 = 1$), $h := 2 + 2\gamma T \ge 2 + 2(2.825)(1.3) = 9.345$, and $\alpha := 2/b$, eliminating the Lagrange multiplier via the $j=0$ equation gives
+\begin{equation}\label{eq:dnls-recurrence}
+  x_j = \frac{x_{j-1} + x_{j+1}}{h} + \Bigl(1 - \frac{x_{-1} + x_1}{h}\Bigr) x_j^{1+\alpha} \qquad (j \in \Z).
+\end{equation}
+Since $m > 0.9$, $\max_{j \neq 0} x_j \le \sqrt{0.1/0.9} = 1/3$. If $k := \max_{j \neq 0} x_j$, evaluating \eqref{eq:dnls-recurrence} at an off-center maximizer yields $k \le [9.345(1 - k^{2/2.327}) - 1]^{-1}$; two iterations starting from $k \le 1/3$ give $k < 0.2$. Hence for every $j \neq 0$,
+\[
+  x_{j-1} + x_{j+1} \ge 9.345(1 - 0.2^{2/2.327}) x_j > (r + r^{-1}) x_j, \qquad r := 0.16,
+\]
+and the discrete maximum principle applied to $x_j - r^{|j|}$ forces $0 \le x_j \le r^{|j|}$ for all $j \in \Z$.
+
+Finally, in \texttt{python/certify\_arb.py} we enclose the coordinates $\{x_j\}_{1 \le |j| \le 20}$ in interval arrays initialized to $[0, r^{|j|}]$ (bounding omitted tail contributions to $M = \sum x_j^2$, $C = \sum x_j x_{j+1}$, and $\sum x_j^{2s}$ rigorously by $2r^{42}/(1-r^2)$ and $2r^{41}/(1-r^2)$) and iterate the monotone contraction \eqref{eq:dnls-recurrence} 250 times, intersecting with previous bounds at each step so every possible optimizer remains enclosed without any convergence assumption. At $\gamma_- = 2.82593292038749319$, the finite trial vector built from the lower array gives $Q_b(u_{\mathrm{trial}}) - W(\gamma_-)/C_{\gamma_-} > 8.23 \times 10^{-20} > 0$; at $\gamma_+ = 2.82593292038749320$, the certified upper bound over all optimizers gives $K_b - W(\gamma_+)/C_{\gamma_+} < -1.05 \times 10^{-19} < 0$. This proves \eqref{eq:gamma-one}.
+\end{proof}
+
+\subsection{Exact Rational Breakdown of the Continuum Threshold \texorpdfstring{$\gamma_c = 3/2$}{gamma\_c = 3/2}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossovers}(c)]
+At $\gamma = 3/2$, we have $L_{3/2,1}^{\mathrm{cl}} = \frac{\Gamma(5/2)}{2\sqrt{\pi}\Gamma(3)} = \frac{3}{16}$ from \eqref{eq:lt-cl}, and $W_{3/2,1} > \frac{3}{16}$ strictly by Lemma~\ref{lem:inband-small}. From Theorem~\ref{thm:crossovers}(a), $S_{\mathrm{site}}(3/2) = 4^{3/2}/(32)^1 = 8/32 = 1/4$.
+
+To prove $W_{3/2,1} < 1/4$ by pure rational arithmetic, note first that $W_{3/2,1}$ is attained at some $v > 4$ by Lemma~\ref{lem:weyl-1d}. For any $v \ge 4$, Cauchy--Schwarz gives
+\[
+  M_{3/2,1}(v) = \E\bigl[(v - S_1)^{3/2}\bigr]
+  \le \Bigl(\E\bigl[(v - S_1)^2\bigr]\Bigr)^{3/4}
+  = \bigl((v - 2)^2 + 2\bigr)^{3/4},
+\]
+using $\E[S_1] = 2$ and $\operatorname{Var}(S_1) = 2$. Writing $v = 4 + y$ ($y \ge 0$), the inequality $M_{3/2,1}(v)/v^2 < 1/4$ follows from $\bigl((v-2)^2 + 2\bigr)^{3/4}/v^2 < 1/4$, i.e.\ $(y+4)^8 > 256(y^2 + 4y + 6)^3$. Direct expansion yields the strictly positive-coefficient identity
+\begin{equation}\label{eq:gamma-3-2-poly}
+\begin{split}
+  (y+4)^8 - 256(y^2+4y+6)^3
+  &= 10240 + 20480y + 13312y^2 + 4096y^3 + 1024y^4 \\
+  &\quad + 512y^5 + 192y^6 + 32y^7 + y^8 > 0
+\end{split}
+\end{equation}
+for all $y \ge 0$, proving $W_{3/2,1} < 1/4$ unconditionally.
+
+Finally, to prove $L_{3/2,1}^{(1),\mathrm{disc}} > 1/4$, note that at $\gamma = 3/2$ ($b = 1, s = 2$), Legendre duality gives $L_{3/2,1}^{(1),\mathrm{disc}} = C_{3/2} K_1 = \frac{3\sqrt{3}}{16} K_1$, so $(L_{3/2,1}^{(1),\mathrm{disc}})^2 > 1/16 \iff 27 (\sum u_j^4)^2 > 16 T(u) (\sum u_j^2)^3$. Taking the explicit symmetric integer trial vector supported on $\{-3,\dots,3\}$ with $(u_0, u_{\pm 1}, u_{\pm 2}, u_{\pm 3}) = (6300, 1134, 198, 35)$ gives
+\[
+  27\Bigl(\sum u_j^4\Bigr)^2 > 16\,T(u)\Bigl(\sum u_j^2\Bigr)^3,
+\]
+verified by exact integer arithmetic in both \texttt{verify\_zero\_float.py} and pure-\texttt{Init} Lean~4.36.0 (\texttt{gamma\_3\_2\_dnls\_beats\_delta}). This completes \eqref{eq:gamma-3-2-chain}.
+\end{proof}
+
+\section{Unconditional Refutation of the Discrete Binary Dichotomy on \texorpdfstring{$\mathbb{Z}$}{Z}}
+\label{sec:refutation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:refutation}]
+Fix $N \ge 1$ and the finite alternating potential $V^{(N)}$ on $\{1,\dots,2N\}$ with $V^{(N)}_{2j-1} = a := 10.837$ and $V^{(N)}_{2j} = b := 2.498$. Let $A_{2N}$ be the $2N \times 2N$ path adjacency matrix on $\{1,\dots,2N\}$ and $J_{2N} := \operatorname{diag}(+1,-1,+1,-1,\dots,+1,-1)$. Set $m := (a+b)/2 - 2 = 4.6675$ and $d_0 := (a-b)/2 = 4.1695$. The orthogonal compression of $V^{(N)} - H_0$ to $\ell^2(\{1,\dots,2N\})$ equals
+\[
+  B_{2N} := m I_{2N} + A_{2N} + d_0 J_{2N}.
+\]
+The sine eigenvectors $\psi_k(x) := \sqrt{\frac{2}{2N+1}}\sin\bigl(\frac{\pi k x}{2N+1}\bigr)$ ($1 \le k \le 2N$) form an orthonormal eigenbasis of $A_{2N}$ with eigenvalues $2\cos\bigl(\frac{\pi k}{2N+1}\bigr)$. Crucially, $J_{2N}$ anticommutes with $A_{2N}$ ($J_{2N} A_{2N} = -A_{2N} J_{2N}$) and maps $\psi_k$ directly onto $\pm \psi_{2N+1-k}$ (since $(-1)^{x-1}\sin(\frac{\pi k x}{2N+1}) = \sin(\frac{\pi(2N+1-k)x}{2N+1})$). Consequently, $B_{2N}$ decomposes into $N$ orthogonal $2 \times 2$ blocks on $\operatorname{span}\{\psi_k, \psi_{2N+1-k}\}$ ($1 \le k \le N$), each represented in the $\{\psi_k, \psi_{2N+1-k}\}$ basis as
+\[
+  \begin{pmatrix} m + 2\cos\theta_k & d_0 \\ d_0 & m - 2\cos\theta_k \end{pmatrix},
+  \qquad \theta_k := \frac{\pi k}{2N+1},
+\]
+whose exact eigenvalues are $m \pm D_k$, where $D_k := \sqrt{d_0^2 + 4\cos^2\theta_k}$. By the min--max compression principle on $\Z$,
+\begin{equation}\label{eq:RN-lower}
+  R_N(\gamma)
+  \ge \widetilde{R}_N(\gamma)
+  := \frac{\sum_{k=1}^N \bigl((m + D_k)^\gamma + (m - D_k)_+^\gamma\bigr)}{N\bigl(a^{\gamma+1/2} + b^{\gamma+1/2}\bigr)}.
+\end{equation}
+
+Using 320-bit Arb ball arithmetic, \texttt{python/certify\_arb.py} evaluates \eqref{eq:RN-lower} and $W(\gamma)$ rigorously at the three certified points in Table~\ref{tab:alt-cert}, proving part~(a) immediately ($2N=200$, $\gamma=2.9$, relative excess $> 2.268 \times 10^{-4}$).
+
+\begin{table}[t]
+\centering
+\caption{Certified finite-path lower bounds $\widetilde{R}_N(\gamma) \le R_N(\gamma) \le L_{\gamma,1}^{\mathrm{disc}}$ for the alternating potential $(a,b)=(10.837,2.498)$ versus the sharp Weyl envelope $W_{\gamma,1}$ (320-bit Arb).}
+\label{tab:alt-cert}
+\smallskip
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrccc@{}}
+\toprule
+Sites $2N$ & $\gamma$ & $\widetilde{R}_N(\gamma)$ (lower bound) & $W_{\gamma,1}$ & Excess $\widetilde{R}_N/W - 1$ \\
+\midrule
+$200$     & $2.9000$ & $0.1800148089722490$ & $0.1799739855098207$ & $+2.26829 \times 10^{-4}$ \\
+$200{,}000$ & $2.6200$ & $0.1886305687382433$ & $0.1879134348574482$ & $+3.81630 \times 10^{-3}$ \\
+$200{,}000$ & $2.9281$ & $0.1792318221774702$ & $0.1792317631203136$ & $+3.29502 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For part~(b), we prove that $\phi(\gamma) := \log\bigl(\widetilde{R}_N(\gamma) / W(\gamma)\bigr)$ is strictly concave on $[2.62, 2.9281]$ for every $N \ge 1$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Convexity of $\log W(\gamma)$:} For each fixed $v > 0$, $\gamma \mapsto \log\bigl(\E[(v-S_1)_+^\gamma]/v^{\gamma+1/2}\bigr)$ is convex by H\"older's inequality, so $\log W(\gamma) = \sup_{v>0}\log(M_{\gamma,1}(v)/v^{\gamma+1/2})$ is convex on $(1/2,\infty)$.
+  \item \emph{Second derivative of the log-numerator of $\widetilde{R}_N$:} For any positive weights $e_j > 0$, $\frac{d^2}{d\gamma^2}\log\bigl(\sum_j e_j^\gamma\bigr) = \operatorname{Var}_{\mu_\gamma}(\log e_j) \le \E_{\mu_\gamma}[(\log(e_j / c))^2]$ for any reference value $c > 0$, where $\mu_\gamma(j) \propto e_j^\gamma$. Choose $c := a - 2 = 8.837$. For every $k \in \{1,\dots,N\}$, the upper eigenvalue satisfies $a - 2 = m + d_0 \le m + D_k \le m + \sqrt{d_0^2 + 4}$, while any positive lower eigenvalue satisfies $0 < m - D_k \le m - d_0 = b - 2 = 0.498$. Set $t := (b-2)/(a-2) = 498/8837 \approx 0.05635$. For each $k$, dividing the lower-branch contribution by the upper-branch weight $(m+D_k)^\gamma \ge (a-2)^\gamma$ yields
+  \[
+    \frac{(m - D_k)_+^\gamma\,\log^2\bigl((m - D_k)_+/(a-2)\bigr)}{(m + D_k)^\gamma}
+    \le \sup_{0 < x \le t} x^\gamma \log^2 x
+    = t^\gamma \log^2 t \le t^{2.62}\log^2 t,
+  \]
+  because $\frac{d}{dx}(x^\gamma \log^2 x) = x^{\gamma-1}\log x\,(\gamma\log x + 2) > 0$ on $(0, e^{-2/\gamma})$ and $t \approx 0.05635 < e^{-2/2.62} \approx 0.466$. Averaging over $k = 1,\dots,N$ gives, for every $\gamma \in [2.62, 2.9281]$,
+  \[
+    \frac{d^2}{d\gamma^2}\log\sum_{k=1}^N \bigl((m+D_k)^\gamma + (m-D_k)_+^\gamma\bigr)
+    \le \log^2\!\left(\frac{m + \sqrt{d_0^2 + 4}}{a - 2}\right) + t^{2.62}\log^2 t < 0.006936.
+  \]
+  \item \emph{Second derivative of the log-denominator of $\widetilde{R}_N$:} Setting $r := b/a = 2498/10837 < 1$ and $p = \gamma + 1/2 \in [3.12, 3.4281] \subset (0, 3.5]$, we have
+  \[
+    \frac{d^2}{d\gamma^2}\log\bigl(a^p + b^p\bigr)
+    = \frac{r^p (\log r)^2}{(1 + r^p)^2}
+    \ge \frac{r^{3.5}(\log r)^2}{(1 + r^{3.5})^2} > 0.012515,
+  \]
+  since $x \mapsto x/(1+x)^2$ increases on $(0,1)$ and $r^p \ge r^{3.5}$.
+\end{enumerate}
+Combining (1)--(3), $\phi''(\gamma) < 0.006936 - 0.012515 < -0.005579 < 0$ on $[2.62, 2.9281]$ in the distributional sense, so $\phi$ is strictly concave on $[2.62, 2.9281]$. Since $\phi(2.62) > 0$ and $\phi(2.9281) > 0$ for $N = 100{,}000$ (Table~\ref{tab:alt-cert}), $\phi(\gamma) > 0$ throughout $[2.62, 2.9281]$. Because $W(\gamma) \ge L_{\gamma,1}^{(1),\mathrm{disc}}$ for all $\gamma \ge \gamma_{\mathrm{one}}$ by Theorem~\ref{thm:crossovers}(b), \eqref{eq:dichotomy-refuted} follows for every $\gamma \in [\gamma_{\mathrm{one}}, 2.9281]$.
+\end{proof}
+
+\begin{remark}[First-order nature of the dimerization transition and exploratory period-3 witness]
+\label{rem:dimer-nature}
+Why does the alternating dimerized potential $(10.837, 2.498)$ have such a large depth contrast $a - b \approx 8.34$ even near $\gamma = 2.9281$? At $\gamma = 3$, define $h(v) := M_{3,1}(v) - W_{3,1} v^{7/2}$. At the maximizing uniform depth $v_1 \approx 10.9466$, we have $h(v_1) = h'(v_1) = 0$ and $h''(v_1) = D_1'(v_1)/v_1 = -\frac{1}{2v_1}P_1'(v_1 - 2) < 0$ (since $v_1 - 2 \approx 8.9466 > 4 + \sqrt{6}$). By Theorem~\ref{thm:sharp-lt}, for any small perturbation $V = v_1 + \varepsilon\eta$ on a periodic box,
+\[
+  \Tr\bigl((V - H_0)_+^3\bigr) - W_{3,1}\sum_x V_x^{7/2}
+  \le \sum_x h(v_1 + \varepsilon\eta_x)
+  = \frac{1}{2} h''(v_1)\varepsilon^2\sum_x \eta_x^2 + O(\varepsilon^3),
+\]
+which is strictly negative definite in every perturbation direction $\eta \neq 0$. Consequently, the uniform state is locally strictly stable at $\gamma = 3$, so the non-Weyl branch below $\gamma = 3$ cannot emerge via a continuous (second-order) pitchfork bifurcation from the uniform potential; it is a \emph{first-order} (finite-amplitude) phase transition. Exploratory Bloch-band optimization indicates that the period-2 dimerized branch crosses $W_{\gamma,1}$ near $\gamma \approx 2.928132$, while a period-3 defect pattern $V = (2.497, 10.802, 10.802)$ still beats $W_{\gamma,1}$ at $\gamma = 2.9281$ (verified in \texttt{python/test\_suite.py}). Determining the exact sharp transition $\gamma_*^{\mathrm{disc}}(1) \in (2.9281, 3]$ (Open Problem~\ref{op:threshold}) therefore requires global non-perturbative control over large-amplitude lattice potentials.
+\end{remark}
+
+\section{Formal Verification, Exact-\texorpdfstring{$\Q$}{Q} Certification, and Reproducibility}
+\label{sec:formal}
+
+All computational and formal components of this work are archived in the public MIT-licensed companion repository \href{https://github.com/lluiseriksson/discrete-lieb-thirring-cubic}{\texttt{github.com/lluiseriksson/discrete-lieb-thirring-cubic}} (release tag \texttt{v1.0.0}) and structured into three independent verification layers:
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0 formalization} (\texttt{DiscreteLT.lean} and \texttt{AuditAxioms.lean} in \texttt{lean/}): compiles via \texttt{lake build} and \texttt{lake env lean} with warnings as errors (\texttt{-DwarningAsError=true}), zero external dependencies (\texttt{Init} only), zero warnings, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, and zero \texttt{trustCompiler} (every theorem depends only on \texttt{[]} or \texttt{[propext, Quot.sound]}). Table~\ref{tab:lean-audit} lists all 11 audited theorems.
+  \item \textbf{AST-pure zero-float exact-$\Q$ verifier} (\texttt{python/verify\_zero\_float.py}): self-audits its own Python AST to confirm \texttt{(0, 0, 0)} floating-point literals, float conversions, and numeric library imports; verifies the Gaussian-rational moment identities $m_0,\dots,m_3$ and SOS identities $\Delta_4, \Delta_6, \Delta_8$, the $\gamma=2$ witness, $P_d(2d)$ for $1 \le d \le 60$, 15-digit rational root brackets for $v_1, v_2, v_3$, the Kronecker-packed in-band monotonicity certificate ($H=1024, N=16384$) for $d=2,3,4$, and the $\gamma=3/2$ breakdown.
+  \item \textbf{Hardened 320-bit Arb certifier and pytest suite} (\texttt{python/certify\_arb.py} and \texttt{python/test\_suite.py}): certifies 63+ digits of $(v_d, W_{3,d})$ ($d=1..4$), $(u_*, \kappa_*)$, $\gamma_{\mathrm{site}}$, $\gamma_{\mathrm{one}}$ (250-step interval contraction on $|j|\le 20$ with rigorous tail bounds), the period-2 dichotomy refutation on $[2.62, 2.9281]$, numerical quadrature verification of \eqref{eq:cubic-rem} across $n \in \{2,3,4,5\}$, and negative controls; all 12 tests pass under \texttt{pytest -W error}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Audited standalone pure-\texttt{Init} Lean~4.36.0 theorems in \texttt{lean/DiscreteLT.lean} (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}).}
+\label{tab:lean-audit}
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Theorem identifier & Mathematical statement formalized & Axioms \\
+\midrule
+\texttt{trace\_moment3\_eq} & $\Delta_3 = 0$ over \texttt{CyclicTraceRing} (all $n \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{trace\_delta4\_eq\_comm\_sq} & $\Delta_4 = \Fnorm{KC}^2$ over \texttt{CyclicTraceRing} (all $n \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{trace\_delta6\_eq\_sos} & $\Delta_6 = \Fnorm{K^2 C}^2 + \frac{15}{4}\Fnorm{K(C^2)}^2 + \frac{1}{2}\Fnorm{[C,KC]}^2$ & \texttt{propext, Quot.sound} \\
+\texttt{P\_at\_band\_top} & $P_d(2d) = 4d(2d^2 - 9d + 6)$ for all $d \in \Z$ & \texttt{propext, Quot.sound} \\
+\texttt{band\_top\_neg\_d123} & $P_1(2)=-4,\, P_2(4)=-32,\, P_3(6)=-36 < 0$ & \texttt{(none)} \\
+\texttt{band\_edge\_transition\_all\_dim\_ge\_4} & $P_d(x) > 0$ for all $d \ge 4$ and all rational $x \ge 2d$ & \texttt{propext, Quot.sound} \\
+\texttt{root\_brackets\_d123} & 15-digit rational root brackets for $v_1, v_2, v_3$ & \texttt{(none)} \\
+\texttt{d4\_band\_top\_exact} & $M_{3,4}(16)/16^5 = 11/16384$ & \texttt{(none)} \\
+\texttt{gamma\_3\_2\_weyl\_below\_quarter} & $(y+4q)^8 > 256((y+2q)^2+2q^2)^3 q^2$ ($y \ge 0, q > 0$) & \texttt{propext, Quot.sound} \\
+\texttt{gamma\_3\_2\_dnls\_beats\_delta} & $27(\sum u_j^4)^2 > 16\,T(u)(\sum u_j^2)^3$ (trial witness) & \texttt{(none)} \\
+\texttt{gamma2\_sharpness\_witness} & $(2\cdot 5 - 7)^2 < 13$ and $3^2 + 1^2 = 2\cdot 5$ ($\gamma=2$ witness) & \texttt{(none)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI assistance disclosure.}
+This research was directed by Lluis Eriksson using Google Antigravity agentic workflows and GPT-6.3 Astra (Phase~1 exploratory computations and initial certificate prototypes) for mathematical discovery, exact-$\Q$ and Arb certification, pure-\texttt{Init} Lean~4.36.0 formalization, and manuscript preparation. All proofs, identities, and citations were independently verified, and the canonical PDF underwent blind cross-provider screening prior to working-paper deposit.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
